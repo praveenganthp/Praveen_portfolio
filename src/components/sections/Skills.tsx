@@ -29,6 +29,7 @@ export const Skills = () => {
           {SKILLS.map((group, index) => (
             <motion.div
               key={group.category}
+              data-skill-box={group.category}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -71,6 +72,7 @@ export const Skills = () => {
                 {group.items.map(item => (
                   <span
                     key={item}
+                    data-skill-target={item}
                     style={{
                       padding: '5px 14px',
                       borderRadius: '999px',

@@ -102,71 +102,21 @@ export const About = () => {
             </a>
           </motion.div>
 
-          {/* Right: Photo circle with yellow bg */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.93 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            style={{ display: "flex", justifyContent: "center" }}
+          {/* Right: Empty placeholder for GSAP ScrollTrigger to target */}
+          <div
             className="about-right"
+            style={{ display: "flex", justifyContent: "center" }}
           >
-            <div style={{ position: "relative", width: "320px", height: "320px" }}>
-              {/* Yellow circle background */}
-              <div
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: "50%",
-                  background: "var(--color-accent)",
-                  zIndex: 0,
-                }}
-              />
-              {/* Initials / text overlay */}
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  borderRadius: "50%",
-                  background: "linear-gradient(135deg, rgba(245,166,35,0.6) 0%, var(--color-accent) 100%)",
-                  zIndex: 1,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontSize: "5rem",
-                    fontWeight: 400,
-                    color: "white",
-                    lineHeight: 1,
-                    textShadow: "0 2px 20px rgba(0,0,0,0.15)",
-                  }}
-                >
-                  PV
-                </div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    color: "rgba(255,255,255,0.85)",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    marginTop: "8px",
-                  }}
-                >
-                  Full Stack Dev
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            <div
+              id="about-orbit-target"
+              style={{
+                width: "320px",
+                height: "320px",
+                borderRadius: "50%",
+                /* This acts as the destination bounding box for the GSAP animation */
+              }}
+            />
+          </div>
         </div>
       </div>
 

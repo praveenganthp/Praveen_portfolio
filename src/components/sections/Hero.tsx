@@ -1,230 +1,68 @@
 import { motion } from "framer-motion";
-import { Download, ArrowRight, MapPin, Globe2, Code2, Terminal, CheckCircle2 } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import gsap from "gsap";
+import { Download, ArrowRight } from "lucide-react";
+import {
+  SiReact,
+  SiTypescript,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiFastapi,
+  SiTailwindcss,
+  SiRedux,
+  SiNextdotjs,
+  SiPostman,
+} from "react-icons/si";
+import portraitImg from "../../assets/portrait-amber-studio-removebg-preview.png";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.6, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] as const },
 });
 
-const TECH_STACK = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "Redux Toolkit",
-  "Tailwind CSS",
-  "Material UI",
-  "REST APIs",
-  "Node.js",
+// Dual Concentric Orbit Configurations
+const INNER_ORBIT = [
+  { name: "React.js", icon: SiReact, color: "#61DAFB", angle: 0 },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", angle: 90 },
+  { name: "Node.js", icon: SiNodedotjs, color: "#339933", angle: 180 },
+  { name: "Express.js", icon: SiExpress, color: "#64748B", angle: 270 },
 ];
 
-const EngineerCodeCard = () => {
-  return (
-    <div style={{ position: "relative", width: "100%", maxWidth: "620px", margin: "0 auto" }}>
-      {/* Ambient Glow */}
-      <div
-        style={{
-          position: "absolute",
-          top: "-5rem",
-          left: "-5rem",
-          width: "18rem",
-          height: "18rem",
-          borderRadius: "50%",
-          backgroundColor: "rgba(251, 191, 36, 0.2)",
-          filter: "blur(3rem)",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: "-5rem",
-          right: "-5rem",
-          width: "18rem",
-          height: "18rem",
-          borderRadius: "50%",
-          backgroundColor: "rgba(96, 165, 250, 0.2)",
-          filter: "blur(3rem)",
-          pointerEvents: "none",
-        }}
-      />
+const OUTER_ORBIT = [
+  { name: "Next.js", icon: SiNextdotjs, color: "#0f172a", angle: 30 },
+  { name: "Redux Toolkit", icon: SiRedux, color: "#764ABC", angle: 90 },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", angle: 150 },
+  { name: "FastAPI (Python)", icon: SiFastapi, color: "#009688", angle: 210 },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248", angle: 270 },
+  { name: "REST API Design", icon: SiPostman, color: "#FF6C37", angle: 330 },
+];
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        style={{
-          position: "relative",
-          borderRadius: "1rem",
-          border: "1px solid var(--color-border)",
-          backgroundColor: "var(--color-surface)",
-          boxShadow: "var(--shadow-lg)",
-          overflow: "hidden",
-          zIndex: 10,
-        }}
-      >
-        {/* Header Bar */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderBottom: "1px solid var(--color-border)",
-            backgroundColor: "#f5f5f4",
-            padding: "1rem 1.5rem",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <span style={{ height: "1rem", width: "1rem", borderRadius: "50%", backgroundColor: "#f87171" }} />
-            <span style={{ height: "1rem", width: "1rem", borderRadius: "50%", backgroundColor: "#facc15" }} />
-            <span style={{ height: "1rem", width: "1rem", borderRadius: "50%", backgroundColor: "#4ade80" }} />
-          </div>
+const INNER_DOTS = [45, 135, 225, 315];
+const OUTER_DOTS = [0, 60, 120, 180, 240, 300];
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.625rem",
-              borderRadius: "0.375rem",
-              border: "1px solid var(--color-border)",
-              backgroundColor: "var(--color-surface)",
-              padding: "0.375rem 0.875rem",
-              fontSize: "0.875rem",
-              fontWeight: 600,
-              boxShadow: "var(--shadow-sm)",
-            }}
-          >
-            <Code2 size={18} color="#f59e0b" />
-            <span>engineer.ts</span>
-          </div>
+const FRIEND_MAP: Record<string, string> = {
+  "React.js": "Redux Toolkit",
+  "Redux Toolkit": "React.js",
+  "Node.js": "Express.js",
+  "Express.js": "Node.js",
+  "Tailwind CSS": "Framer Motion",
+  "Framer Motion": "Tailwind CSS",
+  "HTML5": "CSS3",
+  "CSS3": "HTML5",
+  "TypeScript": "Next.js",
+  "Next.js": "TypeScript",
+  "MongoDB": "FastAPI (Python)",
+  "FastAPI (Python)": "MongoDB"
+};
 
-          <div
-            style={{
-              borderRadius: "9999px",
-              backgroundColor: "#ecfdf5",
-              padding: "0.375rem 0.875rem",
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              color: "#047857",
-              border: "1px solid #a7f3d0",
-            }}
-          >
-            ● Active
-          </div>
-        </div>
-
-        {/* Code Content */}
-        <div
-          style={{
-            backgroundColor: "#0f172a",
-            padding: "2.5rem",
-            fontFamily: "monospace",
-            fontSize: "1rem",
-            lineHeight: 1.625,
-            color: "#d1d5db",
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.75rem",
-          }}
-        >
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>1</span>
-            <div>
-              <span style={{ color: "#38bdf8", fontWeight: 600 }}>const</span>{" "}
-              <span style={{ color: "#fbbf24", fontWeight: 700 }}>engineer</span>:{" "}
-              <span style={{ color: "#22d3ee" }}>Developer</span> = {"{"}
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "1.5rem",
-              backgroundColor: "rgba(30, 41, 59, 0.8)",
-              margin: "0 -2.5rem",
-              padding: "0.375rem 2.5rem",
-              borderLeft: "2px solid #22d3ee",
-            }}
-          >
-            <span style={{ color: "#9ca3af", userSelect: "none", width: "1.25rem" }}>2</span>
-            <div>
-              <span style={{ color: "#cbd5e1" }}>name</span>:{" "}
-              <span style={{ color: "#34d399", fontWeight: 500 }}>"Praveenganth V"</span>,
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>3</span>
-            <div>
-              <span style={{ color: "#cbd5e1" }}>role</span>:{" "}
-              <span style={{ color: "#34d399", fontWeight: 500 }}>"Frontend Engineer"</span>,
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>4</span>
-            <div>
-              <span style={{ color: "#cbd5e1" }}>experience</span>:{" "}
-              <span style={{ color: "#34d399", fontWeight: 500 }}>"2+ Years Production"</span>,
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>5</span>
-            <div>
-              <span style={{ color: "#cbd5e1" }}>domain</span>:{" "}
-              <span style={{ color: "#34d399", fontWeight: 500 }}>"Healthcare SaaS"</span>,
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>6</span>
-            <div>
-              <span style={{ color: "#cbd5e1" }}>stack</span>: [<span style={{ color: "#fcd34d" }}>"React"</span>,{" "}
-              <span style={{ color: "#fcd34d" }}>"TypeScript"</span>, <span style={{ color: "#fcd34d" }}>"Node.js"</span>],
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>7</span>
-            <div>
-              <span style={{ color: "#cbd5e1" }}>openToWork</span>:{" "}
-              <span style={{ color: "#c084fc", fontWeight: 700 }}>true</span>
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "1.5rem" }}>
-            <span style={{ color: "#6b7280", userSelect: "none", width: "1.25rem" }}>8</span>
-            <div>{"};"}</div>
-          </div>
-        </div>
-
-        {/* Footer Bar */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid var(--color-border)",
-            backgroundColor: "#f5f5f4",
-            padding: "1rem 1.5rem",
-            fontSize: "0.9375rem",
-            color: "#4b5563",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
-            <Terminal size={18} />
-            <span>TypeScript 5.4</span>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#047857", fontWeight: 600 }}>
-            <CheckCircle2 size={18} color="#059669" />
-            <span>0 Errors</span>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
+type PairedFriend = {
+  name: string;
+  startX: number;
+  startY: number;
+  finalX: number;
+  finalY: number;
 };
 
 export const Hero = () => {
@@ -243,187 +81,227 @@ export const Hero = () => {
     }, 1000);
   };
 
+  const rInner = 185;
+  const rOuter = 265;
+
+  const [activeBlink, setActiveBlink] = useState<{ source: string; target: string } | null>(null);
+  const [pairedFriends, setPairedFriends] = useState<PairedFriend[]>([]);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleIconClick = (e: React.MouseEvent, clickedName: string) => {
+    e.stopPropagation();
+    
+    // If they clicked the currently blinking target (a successful match!)
+    if (activeBlink && activeBlink.target === clickedName) {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      
+      const sourceEl = document.querySelector(`[data-tech="${activeBlink.source}"]`);
+      const targetEl = document.querySelector(`[data-tech="${activeBlink.target}"]`);
+      
+      if (sourceEl && targetEl) {
+        const sourceRect = sourceEl.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+        
+        // Calculate completely random settle positions across the screen
+        // Keep them slightly away from the absolute edges
+        const safeMargin = 100;
+        const randomX_a = safeMargin + Math.random() * (window.innerWidth - safeMargin * 2);
+        const randomY_a = safeMargin + Math.random() * (window.innerHeight - safeMargin * 2);
+        
+        // Put the friend nearby the first one, but slightly offset so they are together
+        const randomX_b = randomX_a + (Math.random() > 0.5 ? 60 : -60);
+        const randomY_b = randomY_a + (Math.random() > 0.5 ? 60 : -60);
+        
+        // Use scrollY to ensure absolute positioning in Hero is perfectly aligned with screen rects
+        const scrollY = window.scrollY;
+        
+        const newPairs = [
+          ...pairedFriends,
+          { name: activeBlink.source, startX: sourceRect.left, startY: sourceRect.top + scrollY, finalX: randomX_a, finalY: randomY_a + scrollY },
+          { name: activeBlink.target, startX: targetRect.left, startY: targetRect.top + scrollY, finalX: randomX_b, finalY: randomY_b + scrollY }
+        ];
+        setPairedFriends(newPairs);
+      }
+      setActiveBlink(null);
+      return;
+    }
+
+    // Otherwise, if they clicked a valid source that has a friend (and neither are already paired)
+    const friendName = FRIEND_MAP[clickedName];
+    if (friendName && !pairedFriends.some(p => p.name === clickedName) && !pairedFriends.some(p => p.name === friendName)) {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      
+      setActiveBlink({ source: clickedName, target: friendName });
+      
+      timerRef.current = setTimeout(() => {
+        setActiveBlink(null);
+      }, 5000);
+    }
+  };
+
   return (
     <section
       id="hero"
       style={{
+        position: "relative",
         width: "100%",
         minHeight: "calc(100vh - 80px)",
         backgroundColor: "var(--color-background)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        paddingTop: "80px",
+        paddingTop: "60px",
         paddingBottom: "40px",
       }}
     >
+      {/* Background Soft Glow */}
+      <div
+        className="ambient-glow-bg"
+        style={{
+          position: "absolute",
+          top: "20%",
+          left: "10%",
+          width: "22rem",
+          height: "22rem",
+          borderRadius: "50%",
+          backgroundColor: "rgba(245, 166, 35, 0.04)",
+          filter: "blur(6rem)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* PAIRED FRIENDS CONTAINER */}
+      <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 100 }}>
+        {pairedFriends.map((paired) => {
+          const item = [...INNER_ORBIT, ...OUTER_ORBIT].find(i => i.name === paired.name);
+          if (!item) return null;
+          const Icon = item.icon;
+          return <PairedIconAnim key={paired.name} paired={paired} icon={Icon} color={item.color} />;
+        })}
+      </div>
+
       <div
         className="hero-container"
         style={{
+          position: "relative",
+          zIndex: 10,
           width: "100%",
-          maxWidth: "80rem",
+          maxWidth: "84rem",
           margin: "0 auto",
-          padding: "0 1.5rem",
+          padding: "0 2rem",
           display: "grid",
           alignItems: "center",
         }}
       >
-        {/* Left Content */}
+        {/* Left Column: Content */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
-          {/* Badge */}
+          {/* Eyebrow */}
           <motion.div
             {...fadeUp(0)}
             style={{
-              display: "flex",
+              display: "inline-flex",
               alignItems: "center",
               gap: "0.5rem",
-              padding: "0.5rem 2.5rem",
+              padding: "0.35rem 0.9rem",
               borderRadius: "9999px",
-              backgroundColor: "rgba(254, 243, 199, 0.9)",
-              border: "1px solid rgba(252, 211, 77, 0.8)",
-              color: "#92400e",
-              fontSize: "0.8125rem",
+              backgroundColor: "rgba(245, 166, 35, 0.1)",
+              border: "1px solid rgba(245, 166, 35, 0.25)",
+              color: "var(--color-accent)",
+              fontSize: "0.75rem",
               fontWeight: 700,
               textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              boxShadow: "var(--shadow-sm)",
+              letterSpacing: "0.06em",
             }}
           >
-            <span style={{ width: "0.5rem", height: "0.5rem", borderRadius: "50%", backgroundColor: "#f59e0b" }} />
-            FRONTEND ENGINEER
+            <span style={{ width: "0.4rem", height: "0.4rem", borderRadius: "50%", backgroundColor: "var(--color-accent)" }} />
+            FULL STACK DEVELOPER
           </motion.div>
 
-          {/* Heading */}
+          {/* Headline */}
           <motion.h1
-            {...fadeUp(0.06)}
+            {...fadeUp(100)}
             style={{
-              marginTop: "1rem",
-              maxWidth: "620px",
-              fontSize: "clamp(2.75rem, 5vw, 4rem)",
+              marginTop: "1.25rem",
+              maxWidth: "600px",
+              fontSize: "clamp(2.5rem, 4.5vw, 3.75rem)",
               fontWeight: 600,
-              lineHeight: 1.05,
+              lineHeight: 1.1,
               letterSpacing: "-0.03em",
               color: "var(--color-foreground)",
               fontFamily: "var(--font-heading)",
             }}
           >
-            Building Modern <br className="hero-br" /> Healthcare Applications
+            I build scalable <br className="hero-br" />
+            <span style={{ color: "#F5A623" }}>digital experiences.</span>
           </motion.h1>
-
-          {/* Subtitle / Meta */}
-          <motion.div
-            {...fadeUp(0.12)}
-            style={{
-              marginTop: "1rem",
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "0.75rem",
-              fontSize: "1rem",
-              fontWeight: 500,
-              color: "var(--color-muted)",
-            }}
-          >
-            <span style={{ fontWeight: 600, color: "var(--color-foreground)" }}>Praveenganth V</span>
-            <span style={{ color: "#d1d5db" }}>•</span>
-            <span>Frontend Engineer</span>
-            <span style={{ color: "#d1d5db" }}>•</span>
-            <span style={{ color: "#6b7280", fontWeight: 400 }}>2+ Years Experience</span>
-          </motion.div>
 
           {/* Description */}
           <motion.p
-            {...fadeUp(0.18)}
-            style={{
-              marginTop: "1rem",
-              maxWidth: "600px",
-              fontSize: "1.05rem",
-              color: "#4b5563",
-              lineHeight: 1.7,
-            }}
-          >
-            I build scalable healthcare applications using React, TypeScript, and Node.js, creating intuitive user
-            experiences and maintainable frontend architectures for real-world products.
-          </motion.p>
-
-          {/* Tech Stack */}
-          <motion.div
-            {...fadeUp(0.24)}
+            {...fadeUp(180)}
             style={{
               marginTop: "1.25rem",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.6rem",
+              maxWidth: "540px",
+              fontSize: "1.05rem",
+              color: "var(--color-muted)",
+              lineHeight: 1.65,
             }}
           >
-            {TECH_STACK.map((tech) => (
-              <span
-                key={tech}
-                style={{
-                  padding: "0.5rem 0.875rem",
-                  backgroundColor: "var(--color-surface)",
-                  border: "1px solid rgba(231, 229, 228, 0.9)",
-                  borderRadius: "0.75rem",
-                  fontSize: "0.875rem",
-                  fontWeight: 500,
-                  color: "var(--color-muted)",
-                  boxShadow: "var(--shadow-sm)",
-                }}
-              >
-                {tech}
-              </span>
-            ))}
-          </motion.div>
+            I build production-ready web applications with React, TypeScript, and Node.js — combining clean interfaces with scalable systems.
+          </motion.p>
 
-          {/* CTA Buttons */}
+          {/* Primary & Secondary Buttons */}
           <motion.div
-            {...fadeUp(0.3)}
+            {...fadeUp(260)}
             style={{
-              marginTop: "1.5rem",
+              marginTop: "2rem",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "1.25rem",
+              gap: "1rem",
               width: "100%",
             }}
             className="hero-buttons"
           >
             <motion.a
               href="#projects"
-              whileHover={{ scale: 1.02, y: -4 }}
+              whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="btn-projects"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "0.625rem",
-                padding: "0 1.75rem",
+                gap: "0.5rem",
+                padding: "0 1.6rem",
                 height: "48px",
-                borderRadius: "1rem",
+                borderRadius: "0.75rem",
                 background: "linear-gradient(135deg, #F5A623 0%, #e8941a 100%)",
                 color: "#fff",
                 fontWeight: 600,
                 fontSize: "0.9375rem",
-                boxShadow: "0 2px 10px rgba(245,158,11,0.25)",
+                boxShadow: "0 4px 14px rgba(245,158,11,0.2)",
                 textDecoration: "none",
               }}
             >
-              View Projects <ArrowRight size={18} />
+              View Projects{" "}
+              <ArrowRight size={17} className="arrow-icon" style={{ transition: "transform 0.2s ease" }} />
             </motion.a>
 
             {resumeUrl ? (
               <motion.button
                 onClick={handleDownload}
-                whileHover={{ scale: 1.02, y: -4 }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: "0.625rem",
-                  padding: "0 1.75rem",
+                  gap: "0.5rem",
+                  padding: "0 1.6rem",
                   height: "48px",
-                  borderRadius: "1rem",
+                  borderRadius: "0.75rem",
                   backgroundColor: "var(--color-surface)",
                   color: "var(--color-foreground)",
                   border: "1px solid var(--color-border)",
@@ -433,22 +311,23 @@ export const Hero = () => {
                   cursor: "pointer",
                 }}
               >
-                <Download size={18} />
+                <Download size={17} />
                 Download Resume
               </motion.button>
             ) : (
               <motion.a
                 href="#contact"
-                whileHover={{ scale: 1.02, y: -4 }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: "0.625rem",
-                  padding: "0 1.75rem",
+                  gap: "0.5rem",
+                  padding: "0 1.6rem",
                   height: "48px",
-                  borderRadius: "1rem",
+                  borderRadius: "0.75rem",
                   backgroundColor: "var(--color-surface)",
                   color: "var(--color-foreground)",
                   border: "1px solid var(--color-border)",
@@ -458,80 +337,427 @@ export const Hero = () => {
                   textDecoration: "none",
                 }}
               >
-                <Download size={18} />
+                <Download size={17} />
                 Download Resume
               </motion.a>
             )}
           </motion.div>
 
-          {/* Status Row */}
+          {/* Small Credibility Text Below Buttons */}
           <motion.div
-            {...fadeUp(0.36)}
+            {...fadeUp(320)}
             style={{
               marginTop: "1.25rem",
+              fontSize: "0.875rem",
+              fontWeight: 500,
+              color: "var(--color-muted)",
               display: "flex",
-              flexWrap: "wrap",
               alignItems: "center",
-              gap: "1.25rem",
-              fontSize: "0.9375rem",
-              color: "#6b7280",
+              gap: "0.5rem",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.625rem",
-                backgroundColor: "rgba(236, 253, 245, 0.8)",
-                border: "1px solid rgba(167, 243, 208, 0.8)",
-                padding: "0.5rem 1rem",
-                borderRadius: "9999px",
-              }}
-            >
-              <span style={{ width: "0.625rem", height: "0.625rem", borderRadius: "50%", backgroundColor: "#10b981", boxShadow: "var(--shadow-sm)" }} />
-              <span style={{ fontWeight: 600, color: "#065f46" }}>Open to Opportunities</span>
-            </div>
-            <span className="hero-hide-mobile" style={{ color: "#d1d5db" }}>•</span>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <MapPin size={18} color="#9ca3af" />
-              <span>Chennai, India</span>
-            </div>
-            <span className="hero-hide-mobile" style={{ color: "#d1d5db" }}>•</span>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <Globe2 size={18} color="#9ca3af" />
-              <span>Remote Friendly</span>
-            </div>
+            <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#F5A623" }} />
+            2+ years building production web applications
           </motion.div>
         </div>
 
-        {/* Right Column: Code Card */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%" }}>
-          <EngineerCodeCard />
+        {/* Right Column: Multi-Concentric Solar System Orbits + Clean Portrait */}
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", padding: "1rem 0" }}>
+          <div
+            id="hero-orbit"
+            className="orbit-wrapper"
+            style={{
+              position: "relative",
+              width: "580px",
+              height: "580px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            {/* Soft Warm Amber/Orange Radial Backdrop Glow Behind Head */}
+            <div
+              className="portrait-glow-bg"
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                width: "28rem",
+                height: "28rem",
+                borderRadius: "50%",
+                background: "radial-gradient(circle, rgba(245, 166, 35, 0.25) 0%, rgba(245, 166, 35, 0.06) 52%, transparent 75%)",
+                filter: "blur(2.8rem)",
+                pointerEvents: "none",
+                zIndex: 1,
+              }}
+            />
+
+            {/* INNER ORBIT RING (Clockwise 30s) */}
+            <div className="orbit-layer" style={{ position: "absolute", width: `${rInner * 2}px`, height: `${rInner * 2}px`, zIndex: 3, pointerEvents: "none" }}>
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                }}
+              >
+              <div className="gsap-ring-graphic" style={{ position: "absolute", inset: 0 }}>
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    borderRadius: "50%",
+                    border: "1.5px dashed rgba(245, 166, 35, 0.35)",
+                    pointerEvents: "none",
+                  }}
+                />
+                {INNER_DOTS.map((angle, idx) => {
+                  const rad = (angle * Math.PI) / 180;
+                  const x = rInner * Math.cos(rad);
+                  const y = rInner * Math.sin(rad);
+                  return (
+                    <div
+                      key={`inner-dot-${idx}`}
+                      style={{
+                        position: "absolute",
+                        left: `calc(50% + ${x}px)`,
+                        top: `calc(50% + ${y}px)`,
+                        width: "4px",
+                        height: "4px",
+                        borderRadius: "50%",
+                        backgroundColor: "#F5A623",
+                        transform: "translate(-50%, -50%)",
+                        boxShadow: "0 0 5px rgba(245, 166, 35, 0.8)",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              </motion.div>
+            </div>
+
+            {/* INNER ORBIT ICONS */}
+            <div className="orbit-layer" style={{ position: "absolute", width: `${rInner * 2}px`, height: `${rInner * 2}px`, zIndex: 15, pointerEvents: "none" }}>
+              <div
+                className="gsap-orbit-rotate-inner"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                }}
+              >
+              {INNER_ORBIT.filter(item => !pairedFriends.some(p => p.name === item.name)).map((item) => {
+                const rad = (item.angle * Math.PI) / 180;
+                const x = rInner * Math.cos(rad);
+                const y = rInner * Math.sin(rad);
+                const Icon = item.icon;
+
+                const isBlinking = activeBlink?.target === item.name;
+                
+                return (
+                  <div
+                    key={item.name}
+                    className="gsap-skill-icon-outer"
+                    data-tech={item.name}
+                    data-x-native={x}
+                    data-y-native={y}
+                    style={{
+                      position: "absolute",
+                      left: `calc(50% + ${x}px)`,
+                      top: `calc(50% + ${y}px)`,
+                      transform: "translate(-50%, -50%)",
+                      zIndex: 15,
+                      pointerEvents: "auto",
+                    }}
+                  >
+                    <div className={`gsap-skill-icon-inner ${isBlinking ? "blinking-friend" : ""}`} style={{ width: "100%", height: "100%" }}>
+                      <div
+                        onClick={(e) => handleIconClick(e, item.name)}
+                        title={item.name}
+                      style={{
+                        width: "32px",
+                        height: "32px",
+                        borderRadius: "50%",
+                        backgroundColor: "var(--color-surface)",
+                        border: "1.5px solid var(--color-border)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        boxShadow: "0 6px 16px rgba(0,0,0,0.08)",
+                        cursor: "pointer",
+                        transition: "background-color 0.3s ease, border-color 0.3s ease",
+                      }}
+                    >
+                      <Icon size={18} color={item.color} />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+              </div>
+            </div>
+
+            {/* OUTER ORBIT RING (Counter-Clockwise 45s) */}
+            <div className="orbit-layer" style={{ position: "absolute", width: `${rOuter * 2}px`, height: `${rOuter * 2}px`, zIndex: 2, pointerEvents: "none" }}>
+              <motion.div
+                animate={{ rotate: -360 }}
+                transition={{ duration: 45, ease: "linear", repeat: Infinity }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                }}
+              >
+              <div className="gsap-ring-graphic" style={{ position: "absolute", inset: 0 }}>
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    borderRadius: "50%",
+                    border: "1.5px solid rgba(245, 166, 35, 0.45)",
+                    pointerEvents: "none",
+                  }}
+                />
+                {OUTER_DOTS.map((angle, idx) => {
+                  const rad = (angle * Math.PI) / 180;
+                  const x = rOuter * Math.cos(rad);
+                  const y = rOuter * Math.sin(rad);
+                  return (
+                    <div
+                      key={`outer-dot-${idx}`}
+                      style={{
+                        position: "absolute",
+                        left: `calc(50% + ${x}px)`,
+                        top: `calc(50% + ${y}px)`,
+                        width: "5px",
+                        height: "5px",
+                        borderRadius: "50%",
+                        backgroundColor: "#F5A623",
+                        transform: "translate(-50%, -50%)",
+                        boxShadow: "0 0 6px rgba(245, 166, 35, 0.8)",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              </motion.div>
+            </div>
+
+            {/* OUTER ORBIT ICONS */}
+            <div className="orbit-layer" style={{ position: "absolute", width: `${rOuter * 2}px`, height: `${rOuter * 2}px`, zIndex: 15, pointerEvents: "none" }}>
+              <div
+                className="gsap-orbit-rotate-outer"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                }}
+              >
+              {OUTER_ORBIT.filter(item => !pairedFriends.some(p => p.name === item.name)).map((item) => {
+                const rad = (item.angle * Math.PI) / 180;
+                const x = rOuter * Math.cos(rad);
+                const y = rOuter * Math.sin(rad);
+                const Icon = item.icon;
+
+                const isBlinking = activeBlink?.target === item.name;
+
+                return (
+                  <div
+                    key={item.name}
+                    className="gsap-skill-icon-outer"
+                    data-tech={item.name}
+                    data-x-native={x}
+                    data-y-native={y}
+                    style={{
+                      position: "absolute",
+                      left: `calc(50% + ${x}px)`,
+                      top: `calc(50% + ${y}px)`,
+                      transform: "translate(-50%, -50%)",
+                      zIndex: 15,
+                      pointerEvents: "auto",
+                    }}
+                  >
+                    <div className={`gsap-skill-icon-inner ${isBlinking ? "blinking-friend" : ""}`} style={{ width: "100%", height: "100%" }}>
+                      <div
+                        onClick={(e) => handleIconClick(e, item.name)}
+                        title={item.name}
+                        style={{
+                          width: "34px",
+                          height: "34px",
+                          borderRadius: "50%",
+                          backgroundColor: "var(--color-surface)",
+                          border: "1.5px solid var(--color-border)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          boxShadow: "0 6px 18px rgba(0,0,0,0.09)",
+                          cursor: "pointer",
+                          transition: "background-color 0.3s ease, border-color 0.3s ease",
+                        }}
+                      >
+                        <Icon size={18} color={item.color} />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+              </div>
+            </div>
+
+            {/* Center Clean Original Portrait Photo */}
+            <div className="orbit-layer gsap-portrait" style={{ position: "absolute", zIndex: 5, width: "420px", height: "510px", display: "flex", justifyContent: "center", alignItems: "flex-end" }}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1, y: [-8, -13, -8] }}
+                transition={{
+                  opacity: { duration: 0.7, delay: 0.1, ease: "easeOut" },
+                  scale: { duration: 0.7, delay: 0.1, ease: "easeOut" },
+                  y: { duration: 7, ease: "easeInOut", repeat: Infinity },
+                }}
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "flex-end",
+                  pointerEvents: "none",
+                }}
+              >
+              <img
+                src={portraitImg}
+                alt="Praveenganth V - Full Stack Developer"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                  objectPosition: "center top",
+                  maskImage: "linear-gradient(to bottom, black 10%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 0.18) 55%, transparent 72%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black 10%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 0.18) 55%, transparent 72%)",
+                  filter: "none",
+                  pointerEvents: "auto",
+                }}
+              />
+
+              {/* Clean Background-Matched Soft Mist Fog Layer concealing bottom edge */}
+              <div
+                className="portrait-bottom-mist"
+                style={{
+                  position: "absolute",
+                  bottom: "-10px",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: "540px",
+                  height: "190px",
+                  borderRadius: "50%",
+                  background: "radial-gradient(ellipse at 50% 100%, var(--color-background) 60%, var(--color-background) 88%, transparent 100%)",
+                  filter: "blur(1.4rem)",
+                  pointerEvents: "none",
+                  zIndex: 8,
+                }}
+              />
+              </motion.div>
+            </div>
+
+
+
+          </div>
         </div>
       </div>
+
       <style>{`
         .hero-container {
-          grid-template-columns: 1.3fr 1fr;
-          gap: 4rem;
+          grid-template-columns: 1.1fr 1fr;
+          gap: 3.5rem;
         }
-        @media (max-width: 1024px) {
+
+        .btn-projects:hover .arrow-icon {
+          transform: translateX(3px);
+        }
+
+        @keyframes ambientGlowPulse {
+          0%, 100% { opacity: 0.65; }
+          50% { opacity: 1; }
+        }
+
+        .portrait-glow-bg {
+          animation: ambientGlowPulse 7s ease-in-out infinite;
+        }
+
+        @media (max-width: 1120px) {
           .hero-container {
             grid-template-columns: 1fr;
-            gap: 4rem;
+            gap: 3rem;
           }
           .hero-br {
             display: none;
           }
-        }
-        @media (max-width: 640px) {
-          .hero-buttons {
-            width: auto;
+          .orbit-wrapper {
+            transform: scale(0.9);
           }
-          .hero-hide-mobile {
-            display: none;
+        }
+
+        @media (max-width: 640px) {
+          .orbit-wrapper {
+            transform: scale(0.68);
+            margin: -3rem 0;
+          }
+          .hero-buttons {
+            width: 100%;
+          }
+          .hero-buttons > * {
+            width: 100%;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .portrait-glow-bg,
+          .ambient-glow-bg {
+            animation: none !important;
           }
         }
       `}</style>
     </section>
   );
 };
+
+const PairedIconAnim = ({ paired, icon: Icon, color }: { paired: PairedFriend, icon: any, color: string }) => {
+  const elRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    if (!elRef.current) return;
+    gsap.fromTo(elRef.current, 
+      { left: paired.startX, top: paired.startY, scale: 1 },
+      { left: paired.finalX, top: paired.finalY, scale: 0.75, rotation: 360, duration: 1.5, ease: "back.out(1.2)" }
+    );
+  }, [paired]);
+
+  return (
+    <div
+      ref={elRef}
+      style={{
+        position: "absolute",
+        pointerEvents: "auto",
+        width: "44px",
+        height: "44px",
+        borderRadius: "50%",
+        backgroundColor: "var(--color-surface)",
+        border: `2px solid ${color}`,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        boxShadow: "0 6px 16px rgba(0,0,0,0.15)",
+        transform: "translate(-50%, -50%)",
+        zIndex: 50
+      }}
+    >
+      <Icon size={24} color={color} />
+    </div>
+  );
+};
+
+
+
