@@ -387,13 +387,15 @@ export const Folder: FC<FolderProps> = ({
               exit={{ scale: 0.85, opacity: 0, y: 20 }}
               transition={{ type: 'spring', stiffness: 300, damping: 25 }}
               onClick={(e) => e.stopPropagation()}
+              className="modal-content"
               style={{
                 background: 'var(--color-surface)',
                 border: '1px solid var(--color-border)',
                 borderRadius: '24px',
-                padding: '2.25rem',
+                padding: 'clamp(1.25rem, 5vw, 2.25rem)',
                 maxWidth: '520px',
                 width: '100%',
+                boxSizing: 'border-box',
                 boxShadow: '0 25px 60px rgba(0,0,0,0.35)',
                 position: 'relative',
               }}
@@ -457,11 +459,12 @@ export const Folder: FC<FolderProps> = ({
               <h3
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: '1.5rem',
+                  fontSize: 'clamp(1.25rem, 4vw, 1.5rem)',
                   fontWeight: 500,
                   color: 'var(--color-foreground)',
                   margin: '0 0 0.4rem',
                   lineHeight: 1.3,
+                  wordBreak: 'break-word',
                 }}
               >
                 {selectedItem.title}
@@ -473,6 +476,7 @@ export const Folder: FC<FolderProps> = ({
                   color,
                   fontWeight: 600,
                   margin: '0 0 1.25rem',
+                  wordBreak: 'break-word',
                 }}
               >
                 {selectedItem.issuer}

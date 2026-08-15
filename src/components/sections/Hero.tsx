@@ -194,7 +194,7 @@ export const Hero = () => {
         }}
       >
         {/* Left Column: Content */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
+        <div className="hero-content" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
           {/* Eyebrow */}
           <motion.div
             {...fadeUp(0)}
@@ -222,6 +222,7 @@ export const Hero = () => {
             {...fadeUp(100)}
             style={{
               marginTop: "1.25rem",
+              width: "100%",
               maxWidth: "600px",
               fontSize: "clamp(2.5rem, 4.5vw, 3.75rem)",
               fontWeight: 600,
@@ -229,6 +230,7 @@ export const Hero = () => {
               letterSpacing: "-0.03em",
               color: "var(--color-foreground)",
               fontFamily: "var(--font-heading)",
+              wordBreak: "break-word",
             }}
           >
             I build scalable <br className="hero-br" />
@@ -240,10 +242,12 @@ export const Hero = () => {
             {...fadeUp(180)}
             style={{
               marginTop: "1.25rem",
+              width: "100%",
               maxWidth: "540px",
               fontSize: "1.05rem",
               color: "var(--color-muted)",
               lineHeight: 1.65,
+              wordBreak: "break-word",
             }}
           >
             I build production-ready web applications with React, TypeScript, and Node.js — combining clean interfaces with scalable systems.
@@ -361,18 +365,19 @@ export const Hero = () => {
           </motion.div>
         </div>
 
-        {/* Right Column: Multi-Concentric Solar System Orbits + Clean Portrait */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", padding: "1rem 0" }}>
+        {/* Right Column: Interactive Orbit */}
+        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
           <div
             id="hero-orbit"
             className="orbit-wrapper"
             style={{
               position: "relative",
-              width: "580px",
-              height: "580px",
+              width: "560px",
+              height: "560px",
               display: "flex",
-              justifyContent: "center",
               alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
             }}
           >
             {/* Soft Warm Amber/Orange Radial Backdrop Glow Behind Head */}
@@ -662,15 +667,13 @@ export const Hero = () => {
               </motion.div>
             </div>
 
-
-
           </div>
         </div>
       </div>
 
       <style>{`
         .hero-container {
-          grid-template-columns: 1.1fr 1fr;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 3.5rem;
         }
 
@@ -689,23 +692,41 @@ export const Hero = () => {
 
         @media (max-width: 1120px) {
           .hero-container {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 3rem;
+          }
+          .hero-content {
+            align-items: center !important;
+            text-align: center !important;
+          }
+          .hero-content p {
+            margin-left: auto;
+            margin-right: auto;
+          }
+          .hero-buttons {
+            justify-content: center;
           }
           .hero-br {
             display: none;
           }
           .orbit-wrapper {
             transform: scale(0.9);
+            margin: -1.75rem 0;
           }
         }
 
         @media (max-width: 640px) {
+          .hero-container {
+            padding-top: 100px;
+            padding-left: 1.25rem !important;
+            padding-right: 1.25rem !important;
+          }
           .orbit-wrapper {
             transform: scale(0.68);
-            margin: -3rem 0;
+            margin: -5.5rem 0;
           }
           .hero-buttons {
+            flex-direction: column;
             width: 100%;
           }
           .hero-buttons > * {
