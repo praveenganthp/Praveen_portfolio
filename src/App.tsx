@@ -106,7 +106,7 @@ function App() {
       x: 0,
       y: 0,
       rotation: 0,
-      scale: 2.0, // Scale them up significantly to counteract the parent container shrinking
+      scale: 1.4, // Scale them slightly down from 2.0
       ease: "back.out(1.5)",
       duration: 0.5
     }, 0.5);
@@ -125,9 +125,9 @@ function App() {
     }, 0.9);
 
 
-    // Start initial infinite spins
-    gsap.to(".gsap-orbit-rotate-inner", { rotation: 360, duration: 30, repeat: -1, ease: "none" });
-    gsap.to(".gsap-orbit-rotate-outer", { rotation: -360, duration: 45, repeat: -1, ease: "none" });
+    // Start initial infinite spins with forced GPU acceleration
+    gsap.to(".gsap-orbit-rotate-inner", { rotationZ: 360, duration: 30, repeat: -1, ease: "none", force3D: true });
+    gsap.to(".gsap-orbit-rotate-outer", { rotationZ: -360, duration: 45, repeat: -1, ease: "none", force3D: true });
     
     // Independent ScrollTrigger to manage rotation state strictly
     ScrollTrigger.create({
@@ -136,13 +136,13 @@ function App() {
       onEnter: () => {
         gsap.killTweensOf(".gsap-orbit-rotate-inner");
         gsap.killTweensOf(".gsap-orbit-rotate-outer");
-        gsap.to([".gsap-orbit-rotate-inner", ".gsap-orbit-rotate-outer"], { rotation: 0, duration: 1.5, ease: "power2.out", overwrite: "auto" });
+        gsap.to([".gsap-orbit-rotate-inner", ".gsap-orbit-rotate-outer"], { rotationZ: 0, duration: 1.5, ease: "power2.out", overwrite: "auto", force3D: true });
       },
       onLeaveBack: () => {
         gsap.killTweensOf(".gsap-orbit-rotate-inner");
         gsap.killTweensOf(".gsap-orbit-rotate-outer");
-        gsap.to(".gsap-orbit-rotate-inner", { rotation: "+=360", duration: 30, repeat: -1, ease: "none", overwrite: "auto" });
-        gsap.to(".gsap-orbit-rotate-outer", { rotation: "-=360", duration: 45, repeat: -1, ease: "none", overwrite: "auto" });
+        gsap.to(".gsap-orbit-rotate-inner", { rotationZ: "+=360", duration: 30, repeat: -1, ease: "none", overwrite: "auto", force3D: true });
+        gsap.to(".gsap-orbit-rotate-outer", { rotationZ: "-=360", duration: 45, repeat: -1, ease: "none", overwrite: "auto", force3D: true });
       }
     });
 
@@ -218,7 +218,7 @@ function App() {
         const iconIndex = allCategoryIcons.indexOf(parentOuter);
         
         const TRUE_PSCALE = 320 / 560; // Exact hardcoded scale based on visual UI dims
-        const OUTER_SCALE = 2.0; // The scale applied to iconsOuter in tlAbout
+        const OUTER_SCALE = 1.4; // The scale applied to iconsOuter in tlAbout
         const EFFECTIVE_SCALE = TRUE_PSCALE * OUTER_SCALE;
         
         const aboutRect = aboutTarget.getBoundingClientRect();
@@ -247,7 +247,7 @@ function App() {
         if (!box) return 0;
         
         const TRUE_PSCALE = 320 / 560; // Exact hardcoded scale
-        const OUTER_SCALE = 2.0;
+        const OUTER_SCALE = 1.4;
         const EFFECTIVE_SCALE = TRUE_PSCALE * OUTER_SCALE;
         
         const aboutRect = aboutTarget.getBoundingClientRect();
@@ -265,7 +265,7 @@ function App() {
         const distanceY = targetCenterY - iconAboutCenterY;
         return distanceY / EFFECTIVE_SCALE;
       },
-      scale: 1.1, // Scale them down relative to their outer container so they don't look huge next to text
+      scale: 1.5, // Scale them back up relative to their outer container so they don't look too small next to text
       ease: "power2.inOut",
       duration: 1
     }, 0);

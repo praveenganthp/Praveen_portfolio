@@ -31,7 +31,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -40,7 +40,7 @@ h1, h2, h3 { font-family: var(--font-heading); }
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 

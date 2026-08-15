@@ -51,6 +51,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, total, progre
 
   return (
     <div
+      className="project-card-wrapper"
       style={{
         position: 'sticky',
         top: `calc(90px + ${index * 26}px)`,
@@ -59,6 +60,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, total, progre
       }}
     >
       <motion.div
+        className="card-hover project-grid project-card-motion"
         style={{
           scale,
           transformOrigin: 'top center',
@@ -69,11 +71,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, total, progre
           boxShadow: `0 ${10 + index * 6}px 40px rgba(0, 0, 0, 0.15)`,
           position: 'relative',
         }}
-        className="card-hover project-grid"
       >
         {/* Darkening depth overlay as card gets covered */}
         {index < total - 1 && (
           <motion.div
+            className="project-card-overlay"
             style={{
               position: 'absolute',
               inset: 0,
@@ -360,6 +362,19 @@ export const Projects = () => {
       </div>
 
       <style>{`
+        @media (max-width: 1024px) {
+          .project-card-wrapper {
+            position: relative !important;
+            top: auto !important;
+            margin-bottom: 2rem !important;
+          }
+          .project-card-motion {
+            transform: none !important;
+          }
+          .project-card-overlay {
+            display: none !important;
+          }
+        }
         @media (max-width: 768px) {
           .project-grid-inner { grid-template-columns: 1fr !important; }
           .project-visual { order: 1 !important; min-height: 200px !important; }
