@@ -14,7 +14,7 @@ import {
   SiNextdotjs,
   SiPostman,
 } from "react-icons/si";
-import portraitImg from "../../assets/portrait-amber-studio-removebg-preview.png";
+import portraitImg from "../../assets/portrait-hero-new.png";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -443,7 +443,7 @@ export const Hero = () => {
             </div>
 
             {/* INNER ORBIT ICONS */}
-            <div className="orbit-layer" style={{ position: "absolute", width: `${rInner * 2}px`, height: `${rInner * 2}px`, zIndex: 15, pointerEvents: "none" }}>
+            <div className="orbit-layer" style={{ position: "absolute", width: `${rInner * 2}px`, height: `${rInner * 2}px`, zIndex: 4, pointerEvents: "none" }}>
               <div
                 className="gsap-orbit-rotate-inner"
                 style={{
@@ -638,10 +638,10 @@ export const Hero = () => {
                   height: "100%",
                   objectFit: "contain",
                   objectPosition: "center top",
-                  maskImage: "linear-gradient(to bottom, black 10%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 0.18) 55%, transparent 72%)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black 10%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 0.18) 55%, transparent 72%)",
+                  maskImage: "linear-gradient(to bottom, black 50%, rgba(0, 0, 0, 0.72) 64%, rgba(0, 0, 0, 0.2) 76%, transparent 84%)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black 50%, rgba(0, 0, 0, 0.72) 64%, rgba(0, 0, 0, 0.2) 76%, transparent 84%)",
                   filter: "none",
-                  pointerEvents: "auto",
+                  pointerEvents: "none",
                 }}
               />
 
@@ -654,9 +654,9 @@ export const Hero = () => {
                   left: "50%",
                   transform: "translateX(-50%)",
                   width: "540px",
-                  height: "190px",
+                  height: "130px",
                   borderRadius: "50%",
-                  background: "radial-gradient(ellipse at 50% 100%, var(--color-background) 60%, var(--color-background) 88%, transparent 100%)",
+                  background: "radial-gradient(ellipse at 50% 100%, var(--color-background) 38%, rgba(250, 249, 246, 0.72) 68%, transparent 100%)",
                   filter: "blur(1.4rem)",
                   pointerEvents: "none",
                   zIndex: 8,
