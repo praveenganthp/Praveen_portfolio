@@ -1,147 +1,253 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-accent:      #F5A623;
-  --color-accent-hover:#e8941a;
-  --color-accent-dark: #d48f0e;
-  --color-background:  #FAF9F6;
-  --color-surface:     #FFFFFF;
-  --color-surface-2:   #F3F2EE;
-  --color-foreground:  #111827;
-  --color-muted:       #64748B;
-  --color-border:      #E5E7EB;
-  --color-border-soft: #F1F5F9;
+:root,
+[data-theme="dark"] {
+  --color-background: #0B1020;
+  --color-surface: #111827;
+  --color-surface-2: #151E30;
+  --color-surface-elevated: #1B263B;
+  --color-foreground: #F8FAFC;
+  --color-foreground-muted: #CBD5E1;
+  --color-muted: #94A3B8;
+  --color-border: #243044;
+  --color-border-soft: #1B2538;
+  --color-accent: #60A5FA;
+  --color-accent-hover: #3B82F6;
+  --color-accent-dark: #93C5FD;
+  --color-accent-soft: rgba(96, 165, 250, 0.14);
+  --color-accent-2: #A78BFA;
+  --color-accent-2-soft: rgba(167, 139, 250, 0.14);
+  --color-success: #4ADE80;
+  --color-success-soft: rgba(74, 222, 128, 0.14);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgba(251, 191, 36, 0.14);
+  --color-nav-bg: rgba(11, 16, 32, 0.86);
+  --color-portrait-mist: #0B1020;
+  --color-cta-fg: #0B1020;
+  --color-icon-badge: #F1F5F9;
 
-  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.48);
 
-  --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md:   0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
-  --shadow-lg:   0 20px 60px rgba(0,0,0,0.10), 0 8px 20px rgba(0,0,0,0.06);
-  --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.05);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+[data-theme="light"] {
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F5F9;
+  --color-surface-elevated: #E2E8F0;
+  --color-foreground: #0F172A;
+  --color-foreground-muted: #334155;
+  --color-muted: #475569;
+  --color-border: #CBD5E1;
+  --color-border-soft: #E2E8F0;
+  --color-accent: #1D4ED8;
+  --color-accent-hover: #1E40AF;
+  --color-accent-dark: #1E3A8A;
+  --color-accent-soft: rgba(29, 78, 216, 0.09);
+  --color-accent-2: #6D28D9;
+  --color-accent-2-soft: rgba(109, 40, 217, 0.09);
+  --color-success: #15803D;
+  --color-success-soft: rgba(21, 128, 61, 0.11);
+  --color-warning: #B45309;
+  --color-warning-soft: rgba(180, 83, 9, 0.11);
+  --color-nav-bg: rgba(248, 250, 252, 0.9);
+  --color-portrait-mist: #F8FAFC;
+  --color-cta-fg: #FFFFFF;
+  --color-icon-badge: #FFFFFF;
 
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  line-height: 1.65;
-  overflow-x: clip;
-  width: 100%;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
 }
 
-h1, h2, h3 { font-family: var(--font-heading); }
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 64px;
-  overflow-x: clip;
-  width: 100%;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-foreground);
+  }
+
+  /* High-visibility WCAG 2.2 AA focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Keyboard skip link */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: var(--color-cta-fg);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: top 0.15s ease;
+  }
+
+  .skip-link:focus {
+    top: 14px;
+  }
 }
 
-/* ── Floating animation for the card ── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
-}
-.float-anim { animation: float 5s ease-in-out infinite; }
-
-/* ── Blob gradient pulse ── */
-@keyframes blobPulse {
-  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
-  50%       { border-radius: 40% 60% 45% 55% / 60% 40% 50% 50%; }
-}
-.blob-anim {
-  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
-  animation: blobPulse 8s ease-in-out infinite;
-}
-
-/* ── Tech pill hover ── */
-.tech-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  background: var(--color-surface);
-  color: var(--color-foreground);
-  border: 1px solid var(--color-border);
-  transition: all 0.22s ease;
-  cursor: default;
-  user-select: none;
-}
-.tech-pill:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-accent);
-  color: var(--color-accent-dark);
-  box-shadow: 0 4px 14px rgba(245,158,11,0.18);
-}
-
-/* ── Section label ── */
 .section-label {
-  font-family: var(--font-sans);
+  display: inline-block;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-accent);
 }
 
-/* ── Card hover ── */
-.card-hover {
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+.card-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* ── Nav link underline animation ── */
-.nav-link {
-  position: relative;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-muted);
-  transition: color 0.2s;
+.card-surface:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: var(--shadow-md);
 }
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
+
+.container-shell {
   width: 100%;
-  height: 2px;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
-}
-.nav-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-/* ── Interactive Friend Pairing Animation ── */
-@keyframes blink-friend {
-  0%, 100% { filter: grayscale(100%) opacity(0.6); transform: scale(1); }
-  50% { filter: grayscale(0%) opacity(1); transform: scale(1.15); border-color: var(--color-accent); box-shadow: 0 0 15px rgba(245, 166, 35, 0.6); }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-cta-fg);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-2);
+  transform: translateY(-1px);
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  background: var(--color-surface-2);
+  color: var(--color-foreground-muted);
+  border: 1px solid var(--color-border);
+}
+
+/* Interactive orbit pair pulse */
+@keyframes orbit-pair-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(96, 165, 250, 0);
+  }
+}
+
 .blinking-friend {
-  animation: blink-friend 0.8s ease-in-out infinite;
-  z-index: 50 !important;
+  animation: orbit-pair-pulse 1s ease-in-out infinite;
+  border-color: var(--color-accent) !important;
 }
 
-.nav-link:hover { color: var(--color-foreground); }
-.nav-link.active { color: var(--color-foreground); }
-.nav-link.active::after { width: 100%; }
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--color-background); }
-::-webkit-scrollbar-thumb { background: #d4cfc8; border-radius: 3px; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}

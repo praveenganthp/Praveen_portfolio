@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# Praveenganth V — Portfolio (`praveenganth-dev.netlify.app`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal engineering portfolio for **Praveenganth V**, Full Stack Developer (`React · TypeScript · Node.js · FastAPI · Applied AI`) with nearly 3 years of professional software development experience.
 
-Currently, two official plugins are available:
+## Information Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Hero** — Clear positioning, stack summary, CTAs (`View Projects`, `Download Resume`, `GitHub`, `LinkedIn`, `Contact Me`), and accessible orbiting tech icons (`useOrbitScrollAnimation`).
+2. **Professional Experience** — Plenome Technologies Pvt Ltd (Mar 2024 – Present) and Automios (2023 – 2024).
+3. **Featured Projects** — SecureScan, CipherChat, MemoSpace, and AutoFin ERP (private) with architecture flow diagrams and honest security/scope disclaimers.
+4. **Enterprise Case Studies** — Sanitized 7-part breakdowns for AutoFin ERP/Backend, Ashwin AI, Transtan/OTMS, MeitY Startup Hub POC, and SuryaChain/SMMS.
+5. **Open-Source Contributions** — Live-verified PRs in `vercel/ai` (`#23508`, `#23510` merged; `#23512` open) and `n8n-io/n8n` (`#42060` open).
+6. **Technical Skills** — Seven categorized domains with tier labels (no arbitrary percentage bars) and project references.
+7. **Additional Projects** — Nova Call Assist, DailyThings, Ashwin AI (private), and MeetMind (local-only, in development).
+8. **Education & Certifications** — B.Sc. Chemistry, Full Stack (MERN), and WCAG 2.2 certification.
+9. **Contact** — Email, phone, LinkedIn, GitHub, and direct resume PDF download (`public/Praveen_Resume.pdf`).
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **TypeScript** + **Vite 8**
+- **Tailwind CSS v4** + CSS custom properties (Dark default + Light theme toggle)
+- **GSAP** (isolated in `src/hooks/useOrbitScrollAnimation.ts` with `prefers-reduced-motion` support and cleanup)
+- **Framer Motion** (accessible mobile nav drawer with `<MotionConfig reducedMotion="user">`)
+- **lucide-react** & **react-icons**
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # local development server
+npm run lint     # ESLint checks
+npm run build    # TypeScript check + production build
+npm run preview  # preview production build locally
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Notes
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- See [`PORTFOLIO_AUDIT.md`](PORTFOLIO_AUDIT.md) for the pre-upgrade audit findings and [`PORTFOLIO_FINAL_REPORT.md`](PORTFOLIO_FINAL_REPORT.md) for measured results, accessibility notes, and remaining follow-ups.
+- Private enterprise repositories, staging IPs, and credentials are intentionally excluded.

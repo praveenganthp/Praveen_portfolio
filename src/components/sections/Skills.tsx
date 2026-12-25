@@ -1,96 +1,110 @@
-import { motion } from 'framer-motion';
-import { Section } from '../ui/Section';
-import { SKILLS } from '../../constants/data';
+import { SKILLS } from "../../constants/data";
+
+const TIER_STYLES = {
+  Primary: { bg: "var(--color-accent-soft)", color: "var(--color-accent)" },
+  Production: { bg: "var(--color-accent-2-soft)", color: "var(--color-accent-2)" },
+  Supporting: { bg: "var(--color-surface-2)", color: "var(--color-muted)" },
+} as const;
 
 export const Skills = () => {
   return (
-    <Section id="skills" style={{ background: 'var(--color-background)', padding: '100px 0' }}>
-      <div style={{ maxWidth: '80rem', margin: '0 auto', padding: '0 1.5rem' }}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ marginBottom: '3.5rem' }}
-        >
-          <div className="section-label" style={{ marginBottom: '0.75rem' }}>Technical Skills</div>
-          <h2 style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
-            fontWeight: 400,
-            color: 'var(--color-foreground)',
-            margin: 0,
-          }}>
-            My Tech Stack
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      style={{
+        background: "var(--color-surface)",
+        borderTop: "1px solid var(--color-border-soft)",
+        borderBottom: "1px solid var(--color-border-soft)",
+        padding: "88px 0",
+      }}
+    >
+      <div className="container-shell">
+        <header style={{ marginBottom: "2.5rem", maxWidth: "46rem" }}>
+          <span className="section-label">Technical Skills</span>
+          <h2
+            id="skills-heading"
+            style={{
+              fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              margin: "0.45rem 0 0.65rem",
+            }}
+          >
+            Technical Stack &amp; Depth
           </h2>
-        </motion.div>
+          <p style={{ color: "var(--color-muted)", fontSize: "0.96rem", margin: 0 }}>
+            Grouped by focus rather than arbitrary percentage bars — React and TypeScript are my strongest daily foundations, supported by backend, security, desktop, mobile, and applied AI engineering.
+          </p>
+        </header>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-          {SKILLS.map((group, index) => (
-            <motion.div
-              key={group.category}
-              data-skill-box={group.category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: '16px',
-                padding: '1.75rem',
-                transition: 'transform 0.2s, box-shadow 0.2s',
-              }}
-              className="card-hover"
-            >
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                marginBottom: '1.25rem',
-              }}>
-                <div style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: 'var(--color-accent)',
-                  flexShrink: 0,
-                }} />
-                <h3 style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.8rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--color-muted)',
-                  margin: 0,
-                }}>
-                  {group.category}
-                </h3>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                {group.items.map(item => (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+            gap: "1.25rem",
+          }}
+        >
+          {SKILLS.map((group) => {
+            const tierStyle = TIER_STYLES[group.tier];
+            return (
+              <article
+                key={group.category}
+                className="card-surface"
+                style={{
+                  padding: "1.5rem",
+                  background: "var(--color-background)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.95rem",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                  <h3 style={{ fontSize: "0.98rem", fontWeight: 700, margin: 0 }}>
+                    {group.category}
+                  </h3>
                   <span
-                    key={item}
-                    data-skill-target={item}
                     style={{
-                      padding: '5px 14px',
-                      borderRadius: '999px',
-                      fontSize: '0.82rem',
-                      fontWeight: 500,
-                      background: 'var(--color-surface-2)',
-                      color: 'var(--color-foreground)',
-                      border: '1px solid var(--color-border)',
+                      fontSize: "0.68rem",
+                      fontWeight: 700,
+                      fontFamily: "var(--font-mono)",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.06em",
+                      padding: "0.2rem 0.55rem",
+                      borderRadius: "999px",
+                      background: tierStyle.bg,
+                      color: tierStyle.color,
                     }}
                   >
-                    {item}
+                    {group.tier}
                   </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                </div>
+
+                <ul
+                  style={{
+                    listStyle: "none",
+                    margin: 0,
+                    padding: 0,
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "0.4rem",
+                  }}
+                >
+                  {group.items.map((item) => (
+                    <li key={item} className="tech-chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <p style={{ fontSize: "0.78rem", color: "var(--color-muted)", margin: "auto 0 0", lineHeight: 1.45 }}>
+                  <strong style={{ color: "var(--color-foreground-muted)" }}>Used in:</strong>{" "}
+                  {group.usedIn.join(" · ")}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
-    </Section>
+    </section>
   );
 };
