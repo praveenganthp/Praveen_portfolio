@@ -7,6 +7,7 @@ import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
 import { Experience } from "./components/sections/Experience";
 import { Projects } from "./components/sections/Projects";
+import { OpenSource } from "./components/sections/OpenSource";
 import { Education } from "./components/sections/Education";
 import { Certifications } from "./components/sections/Certifications";
 import { Contact } from "./components/sections/Contact";
@@ -317,6 +318,10 @@ function App() {
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
             <Projects />
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>
+            <OpenSource />
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={sectionVariants}>

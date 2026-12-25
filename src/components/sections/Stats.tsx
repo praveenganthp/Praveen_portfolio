@@ -23,10 +23,10 @@ function useCountUp(target: number, duration = 1200, startDelay = 300) {
 }
 
 const STATS = [
-  { value: 4,  suffix: "+", label: "Products Built",        desc: "Enterprise-grade applications" },
-  { value: 2,  suffix: "+", label: "Years Experience",       desc: "In production environments" },
-  { value: 20, suffix: "+", label: "Reusable Components",    desc: "Built & documented" },
-  { value: 15, suffix: "+", label: "REST APIs Integrated",   desc: "Across healthcare & SaaS" },
+  { value: 3,  suffix: "",  label: "Years Experience",       desc: "Production web & AI systems" },
+  { value: 12, suffix: "+", label: "Products Shipped",       desc: "Enterprise, AI, security & apps" },
+  { value: 500, suffix: "+", label: "Production Commits",    desc: "Across full-stack work repos" },
+  { value: 2,  suffix: "",  label: "Merged OSS PRs",         desc: "Vercel AI SDK + active n8n PR" },
 ];
 
 const StatCard = ({ value, suffix, label, desc, delay }: typeof STATS[0] & { delay: number }) => {

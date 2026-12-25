@@ -65,7 +65,7 @@ export const Footer = () => {
                   margin: 0,
                 }}
               >
-                Full Stack & WebGL Motion Engineer
+                AI Full Stack Developer • React, FastAPI, NestJS & Applied AI
               </p>
             </div>
 
