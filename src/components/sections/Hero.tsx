@@ -66,19 +66,17 @@ type PairedFriend = {
 };
 
 export const Hero = () => {
-  const resumeUrl = import.meta.env.VITE_RESUME_URL;
+  const resumeUrl = import.meta.env.VITE_RESUME_URL || "/Praveen_Resume.pdf";
 
   const handleDownload = () => {
-    if (!resumeUrl) return;
-    window.open(resumeUrl, "_blank");
-    setTimeout(() => {
-      const a = document.createElement("a");
-      a.href = resumeUrl;
-      a.download = "Praveenganth_Resume.pdf";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }, 1000);
+    const a = document.createElement("a");
+    a.href = resumeUrl;
+    a.download = "Praveenganth_V_AI_Full_Stack_Resume.pdf";
+    a.target = "_blank";
+    a.rel = "noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   };
 
   const rInner = 185;
@@ -214,7 +212,7 @@ export const Hero = () => {
             }}
           >
             <span style={{ width: "0.4rem", height: "0.4rem", borderRadius: "50%", backgroundColor: "var(--color-accent)" }} />
-            FULL STACK DEVELOPER
+            AI FULL STACK DEVELOPER
           </motion.div>
 
           {/* Headline */}
@@ -250,7 +248,7 @@ export const Hero = () => {
               wordBreak: "break-word",
             }}
           >
-            I build production-ready web applications with React, TypeScript, and Node.js — combining clean interfaces with scalable systems.
+            I build production-ready web, desktop, and applied AI systems — combining React 19 &amp; Next.js interfaces with FastAPI, NestJS, PostgreSQL, and security-first engineering.
           </motion.p>
 
           {/* Primary & Secondary Buttons */}
@@ -361,7 +359,7 @@ export const Hero = () => {
             }}
           >
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#F5A623" }} />
-            2+ years building production web applications
+            3 years building production web, backend &amp; AI applications
           </motion.div>
         </div>
 
@@ -634,7 +632,7 @@ export const Hero = () => {
               >
               <img
                 src={portraitImg}
-                alt="Praveenganth V - Full Stack Developer"
+                alt="Praveenganth V - AI Full Stack Developer"
                 style={{
                   width: "100%",
                   height: "100%",

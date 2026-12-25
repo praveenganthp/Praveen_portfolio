@@ -244,7 +244,7 @@ export const Contact = () => {
                   fontSize: "0.9rem",
                 }}
               >
-                Full Stack Developer
+                AI Full Stack Developer
               </p>
 
               <div style={{ display: "flex", justifyContent: "center", gap: "1.5rem", margin: "0 0 1.5rem" }}>
