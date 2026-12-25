@@ -6,13 +6,17 @@ import {
   SiReact,
   SiTypescript,
   SiNodedotjs,
-  SiExpress,
-  SiMongodb,
+  SiPython,
+  SiPostgresql,
+  SiNestjs,
   SiFastapi,
   SiTailwindcss,
   SiRedux,
   SiNextdotjs,
-  SiPostman,
+  SiOllama,
+  SiOwasp,
+  SiDocker,
+  SiFlutter,
 } from "react-icons/si";
 import portraitImg from "../../assets/portrait-hero-new.png";
 
@@ -22,39 +26,45 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.6, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] as const },
 });
 
-// Dual Concentric Orbit Configurations
+// Dual Concentric Orbit Configurations (14 icons: 4 inner + 10 outer)
 const INNER_ORBIT = [
   { name: "React.js", icon: SiReact, color: "#61DAFB", angle: 0 },
   { name: "TypeScript", icon: SiTypescript, color: "#3178C6", angle: 90 },
   { name: "Node.js", icon: SiNodedotjs, color: "#339933", angle: 180 },
-  { name: "Express.js", icon: SiExpress, color: "#64748B", angle: 270 },
+  { name: "Python", icon: SiPython, color: "#3776AB", angle: 270 },
 ];
 
 const OUTER_ORBIT = [
-  { name: "Next.js", icon: SiNextdotjs, color: "#0f172a", angle: 30 },
-  { name: "Redux Toolkit", icon: SiRedux, color: "#764ABC", angle: 90 },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", angle: 150 },
-  { name: "FastAPI (Python)", icon: SiFastapi, color: "#009688", angle: 210 },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248", angle: 270 },
-  { name: "REST API Design", icon: SiPostman, color: "#FF6C37", angle: 330 },
+  { name: "Next.js", icon: SiNextdotjs, color: "#0f172a", angle: 0 },
+  { name: "NestJS", icon: SiNestjs, color: "#E0234E", angle: 36 },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1", angle: 72 },
+  { name: "Redux Toolkit", icon: SiRedux, color: "#764ABC", angle: 108 },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", angle: 144 },
+  { name: "FastAPI (Python)", icon: SiFastapi, color: "#009688", angle: 180 },
+  { name: "Ollama", icon: SiOllama, color: "#111827", angle: 216 },
+  { name: "OWASP", icon: SiOwasp, color: "#0f172a", angle: 252 },
+  { name: "Docker", icon: SiDocker, color: "#2496ED", angle: 288 },
+  { name: "Flutter", icon: SiFlutter, color: "#02569B", angle: 324 },
 ];
 
 const INNER_DOTS = [45, 135, 225, 315];
-const OUTER_DOTS = [0, 60, 120, 180, 240, 300];
+const OUTER_DOTS = [18, 54, 90, 126, 162, 198, 234, 270, 306, 342];
 
 const FRIEND_MAP: Record<string, string> = {
   "React.js": "Redux Toolkit",
   "Redux Toolkit": "React.js",
-  "Node.js": "Express.js",
-  "Express.js": "Node.js",
-  "Tailwind CSS": "Framer Motion",
-  "Framer Motion": "Tailwind CSS",
-  "HTML5": "CSS3",
-  "CSS3": "HTML5",
   "TypeScript": "Next.js",
   "Next.js": "TypeScript",
-  "MongoDB": "FastAPI (Python)",
-  "FastAPI (Python)": "MongoDB"
+  "Node.js": "NestJS",
+  "NestJS": "Node.js",
+  "FastAPI (Python)": "PostgreSQL",
+  "PostgreSQL": "FastAPI (Python)",
+  "Python": "Ollama",
+  "Ollama": "Python",
+  "Tailwind CSS": "Flutter",
+  "Flutter": "Tailwind CSS",
+  "Docker": "OWASP",
+  "OWASP": "Docker",
 };
 
 type PairedFriend = {
