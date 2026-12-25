@@ -4,8 +4,8 @@
   "description": "Portfolio of Praveenganth V, Full Stack Developer (React, TypeScript, Node.js, FastAPI, Applied AI).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B1020",
-  "theme_color": "#0B1020",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
   "icons": [
     {
       "src": "/favicon.svg",
