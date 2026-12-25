@@ -1,161 +1,157 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Section } from '../ui/Section';
-import { EXPERIENCE } from '../../constants/data';
-import { PaperCard } from '../ui/PaperCard';
-import { FileText, Layers } from 'lucide-react';
+import { Briefcase, MapPin } from "lucide-react";
+import { EXPERIENCE, PROFILE } from "../../constants/data";
 
-export const Experience: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<number | 'all'>('all');
-
-  const filteredExperience =
-    activeTab === 'all'
-      ? EXPERIENCE
-      : EXPERIENCE.filter((exp) => exp.id === activeTab);
-
+export const Experience = () => {
   return (
-    <Section
+    <section
       id="experience"
+      aria-labelledby="experience-heading"
       style={{
-        background: 'var(--color-surface)',
-        padding: '100px 0',
-        position: 'relative',
+        background: "var(--color-surface)",
+        borderTop: "1px solid var(--color-border-soft)",
+        borderBottom: "1px solid var(--color-border-soft)",
+        padding: "88px 0",
       }}
     >
-      <div style={{ maxWidth: '72rem', margin: '0 auto', padding: '0 1.5rem' }}>
-        {/* Header Block */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ marginBottom: '3rem' }}
-        >
-          <div className="section-label" style={{ marginBottom: '0.75rem' }}>
-            Work Experience
-          </div>
+      <div className="container-shell">
+        <header style={{ marginBottom: "2.5rem", maxWidth: "46rem" }}>
+          <span className="section-label">Professional Experience</span>
           <h2
+            id="experience-heading"
             style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(2rem, 3.5vw, 2.8rem)',
+              fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
               fontWeight: 700,
-              color: 'var(--color-foreground)',
-              margin: '0 0 1rem',
-              letterSpacing: '-0.02em',
+              letterSpacing: "-0.02em",
+              margin: "0.45rem 0 0.65rem",
             }}
           >
-            Where I've Worked
+            Engineering Experience
           </h2>
-          <p
-            style={{
-              maxWidth: '38rem',
-              color: 'var(--color-muted)',
-              fontSize: '1.05rem',
-              lineHeight: 1.65,
-              margin: 0,
-            }}
-          >
-            A paper-inspired timeline of full stack roles, enterprise platforms, and production engineering impact.
+          <p style={{ color: "var(--color-muted)", fontSize: "0.98rem", margin: 0 }}>
+            {PROFILE.summary}
           </p>
-        </motion.div>
+        </header>
 
-        {/* Clean Filter Pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '10px',
-            marginBottom: '3.5rem',
-          }}
-        >
-          <button
-            onClick={() => setActiveTab('all')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 18px',
-              borderRadius: '999px',
-              border: '1px solid',
-              borderColor: activeTab === 'all' ? 'var(--color-foreground)' : 'var(--color-border)',
-              background: activeTab === 'all' ? 'var(--color-foreground)' : 'transparent',
-              color: activeTab === 'all' ? '#ffffff' : 'var(--color-muted)',
-              fontWeight: 600,
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-              transition: 'all 0.22s ease',
-            }}
-          >
-            <Layers style={{ width: '14px', height: '14px' }} />
-            All Roles ({EXPERIENCE.length})
-          </button>
-
+        <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
           {EXPERIENCE.map((exp) => (
-            <button
+            <article
               key={exp.id}
-              onClick={() => setActiveTab(exp.id)}
+              className="card-surface"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '8px 18px',
-                borderRadius: '999px',
-                border: '1px solid',
-                borderColor: activeTab === exp.id ? 'var(--color-accent)' : 'var(--color-border)',
-                background: activeTab === exp.id ? 'rgba(245, 166, 35, 0.12)' : 'transparent',
-                color: activeTab === exp.id ? 'var(--color-accent-dark)' : 'var(--color-muted)',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                transition: 'all 0.22s ease',
+                padding: "1.75rem 1.85rem",
+                background: "var(--color-background)",
               }}
             >
-              <FileText style={{ width: '14px', height: '14px' }} />
-              {exp.company}
-            </button>
-          ))}
-        </motion.div>
-
-        {/* Paper Stream Timeline Layout */}
-        <div style={{ position: 'relative', paddingLeft: '1.75rem', borderLeft: '2px dashed var(--color-border)' }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35 }}
-            >
-              {filteredExperience.map((exp, index) => (
-                <div key={exp.id} style={{ position: 'relative' }}>
-                  {/* Timeline Dot Indicator */}
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  gap: "0.75rem",
+                  marginBottom: "0.85rem",
+                }}
+              >
+                <div>
+                  <h3 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0 }}>
+                    {exp.role}
+                  </h3>
                   <div
                     style={{
-                      position: 'absolute',
-                      left: '-2.35rem',
-                      top: '28px',
-                      width: '14px',
-                      height: '14px',
-                      borderRadius: '50%',
-                      background: 'var(--color-accent)',
-                      border: '3px solid var(--color-surface)',
-                      boxShadow: '0 0 0 2px var(--color-accent), 0 2px 8px rgba(245, 166, 35, 0.4)',
-                      zIndex: 3,
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: "0.75rem",
+                      marginTop: "0.3rem",
+                      fontSize: "0.88rem",
+                      color: "var(--color-foreground-muted)",
                     }}
-                  />
-
-                  <PaperCard experience={exp} index={index} />
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontWeight: 600 }}>
+                      <Briefcase size={14} aria-hidden="true" style={{ color: "var(--color-accent)" }} />
+                      {exp.company}
+                    </span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", color: "var(--color-muted)" }}>
+                      <MapPin size={13} aria-hidden="true" />
+                      {exp.location}
+                    </span>
+                  </div>
                 </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+
+                <div style={{ textAlign: "right" }}>
+                  <span
+                    style={{
+                      display: "inline-block",
+                      padding: "0.28rem 0.7rem",
+                      borderRadius: "999px",
+                      fontSize: "0.76rem",
+                      fontWeight: 600,
+                      fontFamily: "var(--font-mono)",
+                      background: "var(--color-accent-soft)",
+                      color: "var(--color-accent)",
+                    }}
+                  >
+                    {exp.duration}
+                  </span>
+                  <div style={{ fontSize: "0.74rem", color: "var(--color-muted)", marginTop: "0.3rem" }}>
+                    {exp.scope}
+                  </div>
+                </div>
+              </div>
+
+              <p style={{ fontSize: "0.94rem", color: "var(--color-foreground-muted)", margin: "0 0 1rem", lineHeight: 1.6 }}>
+                {exp.description}
+              </p>
+
+              <ul
+                style={{
+                  listStyle: "none",
+                  margin: "0 0 1.25rem",
+                  padding: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.55rem",
+                }}
+              >
+                {exp.highlights.map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "0.65rem",
+                      fontSize: "0.9rem",
+                      lineHeight: 1.58,
+                      color: "var(--color-foreground-muted)",
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: "6px",
+                        height: "6px",
+                        borderRadius: "50%",
+                        background: "var(--color-accent)",
+                        marginTop: "0.55rem",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                {exp.stack.map((tech) => (
+                  <span key={tech} className="tech-chip">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 };

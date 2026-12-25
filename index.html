@@ -1,34 +1,63 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://praveenganth-dev.netlify.app/" />
 
-    <title>PRAVEENGANTH | AI Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Praveenganth V | Full Stack Developer — React, TypeScript, Node.js &amp; FastAPI</title>
     <meta
       name="description"
-      content="Portfolio of Praveenganth V, an AI Full Stack Developer with 3 years of experience building scalable web, desktop, security, and applied AI systems."
+      content="Full Stack Developer with nearly 3 years of professional experience building production applications across enterprise platforms, healthcare, application security, and privacy-first AI systems."
     />
-    <meta name="theme-color" content="#FAF8F5" />
+    <meta name="author" content="Praveenganth V" />
+    <meta name="theme-color" content="#0B1020" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Praveenganth V | AI Full Stack Developer" />
+    <meta property="og:url" content="https://praveenganth-dev.netlify.app/" />
+    <meta property="og:site_name" content="Praveenganth.dev" />
+    <meta property="og:title" content="Praveenganth V | Full Stack Developer" />
     <meta
       property="og:description"
-      content="AI Full Stack Developer crafting scalable React, Next.js, FastAPI, NestJS, PostgreSQL, and applied AI products."
+      content="React · TypeScript · Node.js · FastAPI · Applied AI. Production systems across enterprise platforms, healthcare, application security, and privacy-first AI."
     />
+    <meta property="og:image" content="https://praveenganth-dev.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Praveenganth V | AI Full Stack Developer" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://praveenganth-dev.netlify.app/" />
+    <meta name="twitter:title" content="Praveenganth V | Full Stack Developer" />
     <meta
-      property="twitter:description"
-      content="AI Full Stack Developer crafting scalable React, Next.js, FastAPI, NestJS, PostgreSQL, and applied AI products."
+      name="twitter:description"
+      content="React · TypeScript · Node.js · FastAPI · Applied AI. Production systems across enterprise platforms, healthcare, application security, and privacy-first AI."
     />
+    <meta name="twitter:image" content="https://praveenganth-dev.netlify.app/og-image.png" />
+
+    <!-- Apply saved theme before paint to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pv-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#0B1020');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>

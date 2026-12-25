@@ -1,792 +1,446 @@
-import { motion } from "framer-motion";
-import { useState, useRef, useEffect } from "react";
-import gsap from "gsap";
-import { Download, ArrowRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import {
-  SiReact,
-  SiTypescript,
-  SiNodedotjs,
-  SiPython,
-  SiPostgresql,
-  SiNestjs,
+  SiDocker,
   SiFastapi,
-  SiTailwindcss,
-  SiRedux,
+  SiFlutter,
+  SiNestjs,
   SiNextdotjs,
+  SiNodedotjs,
   SiOllama,
   SiOwasp,
-  SiDocker,
-  SiFlutter,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiRedux,
+  SiTailwindcss,
+  SiTypescript,
 } from "react-icons/si";
-import portraitImg from "../../assets/portrait-hero-new.png";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import portraitImg from "../../assets/portrait-hero.webp";
+import { PROFILE } from "../../constants/data";
+import { useOrbitScrollAnimation } from "../../hooks/useOrbitScrollAnimation";
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] as const },
-});
-
-// Dual Concentric Orbit Configurations (14 icons: 4 inner + 10 outer)
 const INNER_ORBIT = [
-  { name: "React.js", icon: SiReact, color: "#61DAFB", angle: 0 },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", angle: 90 },
-  { name: "Node.js", icon: SiNodedotjs, color: "#339933", angle: 180 },
-  { name: "Python", icon: SiPython, color: "#3776AB", angle: 270 },
+  { name: "React", icon: SiReact, color: "#0ea5e9", angle: 0 },
+  { name: "TypeScript", icon: SiTypescript, color: "#2563eb", angle: 90 },
+  { name: "Node.js", icon: SiNodedotjs, color: "#16a34a", angle: 180 },
+  { name: "Python", icon: SiPython, color: "#3b82f6", angle: 270 },
 ];
 
 const OUTER_ORBIT = [
   { name: "Next.js", icon: SiNextdotjs, color: "#0f172a", angle: 0 },
-  { name: "NestJS", icon: SiNestjs, color: "#E0234E", angle: 36 },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1", angle: 72 },
-  { name: "Redux Toolkit", icon: SiRedux, color: "#764ABC", angle: 108 },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", angle: 144 },
-  { name: "FastAPI (Python)", icon: SiFastapi, color: "#009688", angle: 180 },
+  { name: "NestJS", icon: SiNestjs, color: "#dc2626", angle: 36 },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#2563eb", angle: 72 },
+  { name: "Redux Toolkit", icon: SiRedux, color: "#7c3aed", angle: 108 },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#0891b2", angle: 144 },
+  { name: "FastAPI", icon: SiFastapi, color: "#0d9488", angle: 180 },
   { name: "Ollama", icon: SiOllama, color: "#111827", angle: 216 },
-  { name: "OWASP", icon: SiOwasp, color: "#0f172a", angle: 252 },
-  { name: "Docker", icon: SiDocker, color: "#2496ED", angle: 288 },
-  { name: "Flutter", icon: SiFlutter, color: "#02569B", angle: 324 },
+  { name: "OWASP", icon: SiOwasp, color: "#1e293b", angle: 252 },
+  { name: "Docker", icon: SiDocker, color: "#0284c7", angle: 288 },
+  { name: "Flutter", icon: SiFlutter, color: "#0369a1", angle: 324 },
 ];
 
-const INNER_DOTS = [45, 135, 225, 315];
-const OUTER_DOTS = [18, 54, 90, 126, 162, 198, 234, 270, 306, 342];
-
-const FRIEND_MAP: Record<string, string> = {
-  "React.js": "Redux Toolkit",
-  "Redux Toolkit": "React.js",
-  "TypeScript": "Next.js",
-  "Next.js": "TypeScript",
-  "Node.js": "NestJS",
-  "NestJS": "Node.js",
-  "FastAPI (Python)": "PostgreSQL",
-  "PostgreSQL": "FastAPI (Python)",
-  "Python": "Ollama",
-  "Ollama": "Python",
-  "Tailwind CSS": "Flutter",
-  "Flutter": "Tailwind CSS",
-  "Docker": "OWASP",
-  "OWASP": "Docker",
-};
-
-type PairedFriend = {
-  name: string;
-  startX: number;
-  startY: number;
-  finalX: number;
-  finalY: number;
+const TECH_NOTES: Record<string, string> = {
+  React: "Core frontend framework across enterprise platforms & personal apps",
+  TypeScript: "Primary language for strict end-to-end application safety",
+  "Node.js": "Production APIs, WebSockets, and full-stack tooling",
+  Python: "FastAPI services, security scanners, and applied AI pipelines",
+  "Next.js": "App Router portals (CipherChat, MeitY POC)",
+  NestJS: "Modular multi-tenant backend (AutoFin ERP)",
+  PostgreSQL: "RLS multi-tenancy, relational modeling & Prisma/Drizzle",
+  "Redux Toolkit": "Enterprise state & RTK Query caching (Transtan, Ashwin AI)",
+  "Tailwind CSS": "Responsive design systems across modern web apps",
+  FastAPI: "Async Python APIs (SecureScan, MeetMind, Ashwin AI)",
+  Ollama: "Local LLM structured extraction (MeetMind)",
+  OWASP: "ASVS 5.0 / WSTG v4.2 mapping & ZAP integration (SecureScan)",
+  Docker: "Containerized security scanning & service orchestration",
+  Flutter: "Cross-platform mobile apps (Local Tutor LT)",
 };
 
 export const Hero = () => {
-  const resumeUrl = import.meta.env.VITE_RESUME_URL || "/Praveen_Resume.pdf";
+  const orbitRef = useRef<HTMLDivElement>(null);
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  useOrbitScrollAnimation(orbitRef);
 
-  const handleDownload = () => {
-    const a = document.createElement("a");
-    a.href = resumeUrl;
-    a.download = "Praveenganth_V_AI_Full_Stack_Resume.pdf";
-    a.target = "_blank";
-    a.rel = "noreferrer";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  };
+  const rInner = 192;
+  const rOuter = 256;
 
-  const rInner = 185;
-  const rOuter = 265;
+  const renderOrbitItem = (
+    item: (typeof INNER_ORBIT)[number],
+    radius: number,
+    isSelected: boolean
+  ) => {
+    const rad = (item.angle * Math.PI) / 180;
+    const x = Math.round(radius * Math.cos(rad));
+    const y = Math.round(radius * Math.sin(rad));
+    const Icon = item.icon;
 
-  const [activeBlink, setActiveBlink] = useState<{ source: string; target: string } | null>(null);
-  const [pairedFriends, setPairedFriends] = useState<PairedFriend[]>([]);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const handleIconClick = (e: React.MouseEvent, clickedName: string) => {
-    e.stopPropagation();
-    
-    // If they clicked the currently blinking target (a successful match!)
-    if (activeBlink && activeBlink.target === clickedName) {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      
-      const sourceEl = document.querySelector(`[data-tech="${activeBlink.source}"]`);
-      const targetEl = document.querySelector(`[data-tech="${activeBlink.target}"]`);
-      
-      if (sourceEl && targetEl) {
-        const sourceRect = sourceEl.getBoundingClientRect();
-        const targetRect = targetEl.getBoundingClientRect();
-        
-        // Calculate completely random settle positions across the screen
-        // Keep them slightly away from the absolute edges
-        const safeMargin = 100;
-        const randomX_a = safeMargin + Math.random() * (window.innerWidth - safeMargin * 2);
-        const randomY_a = safeMargin + Math.random() * (window.innerHeight - safeMargin * 2);
-        
-        // Put the friend nearby the first one, but slightly offset so they are together
-        const randomX_b = randomX_a + (Math.random() > 0.5 ? 60 : -60);
-        const randomY_b = randomY_a + (Math.random() > 0.5 ? 60 : -60);
-        
-        // Use scrollY to ensure absolute positioning in Hero is perfectly aligned with screen rects
-        const scrollY = window.scrollY;
-        
-        const newPairs = [
-          ...pairedFriends,
-          { name: activeBlink.source, startX: sourceRect.left, startY: sourceRect.top + scrollY, finalX: randomX_a, finalY: randomY_a + scrollY },
-          { name: activeBlink.target, startX: targetRect.left, startY: targetRect.top + scrollY, finalX: randomX_b, finalY: randomY_b + scrollY }
-        ];
-        setPairedFriends(newPairs);
-      }
-      setActiveBlink(null);
-      return;
-    }
-
-    // Otherwise, if they clicked a valid source that has a friend (and neither are already paired)
-    const friendName = FRIEND_MAP[clickedName];
-    if (friendName && !pairedFriends.some(p => p.name === clickedName) && !pairedFriends.some(p => p.name === friendName)) {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      
-      setActiveBlink({ source: clickedName, target: friendName });
-      
-      timerRef.current = setTimeout(() => {
-        setActiveBlink(null);
-      }, 5000);
-    }
+    return (
+      <button
+        key={item.name}
+        type="button"
+        onClick={() => setSelectedTech((prev) => (prev === item.name ? null : item.name))}
+        aria-label={`${item.name}: ${TECH_NOTES[item.name] || ""}`}
+        aria-pressed={isSelected}
+        title={item.name}
+        style={{
+          position: "absolute",
+          left: `calc(50% + ${x}px)`,
+          top: `calc(50% + ${y}px)`,
+          transform: "translate(-50%, -50%)",
+          width: "38px",
+          height: "38px",
+          borderRadius: "50%",
+          border: isSelected ? "2px solid var(--color-accent)" : "1px solid var(--color-border)",
+          background: "var(--color-icon-badge)",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "pointer",
+          pointerEvents: "auto",
+          boxShadow: "var(--shadow-sm)",
+          padding: 0,
+        }}
+      >
+        <Icon size={18} color={item.color} aria-hidden="true" />
+      </button>
+    );
   };
 
   return (
     <section
-      id="hero"
+      id="top"
+      aria-label="Introduction"
       style={{
-        position: "relative",
-        width: "100%",
-        minHeight: "calc(100vh - 80px)",
-        backgroundColor: "var(--color-background)",
+        minHeight: "min(92vh, 860px)",
+        paddingTop: "100px",
+        paddingBottom: "56px",
         display: "flex",
         alignItems: "center",
-        justifyContent: "center",
-        paddingTop: "60px",
-        paddingBottom: "40px",
+        background: "var(--color-background)",
+        position: "relative",
+        overflow: "hidden",
       }}
     >
-      {/* Background Soft Glow */}
       <div
-        className="ambient-glow-bg"
+        className="container-shell hero-layout"
         style={{
-          position: "absolute",
-          top: "20%",
-          left: "10%",
-          width: "22rem",
-          height: "22rem",
-          borderRadius: "50%",
-          backgroundColor: "rgba(245, 166, 35, 0.04)",
-          filter: "blur(6rem)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* PAIRED FRIENDS CONTAINER */}
-      <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 100 }}>
-        {pairedFriends.map((paired) => {
-          const item = [...INNER_ORBIT, ...OUTER_ORBIT].find(i => i.name === paired.name);
-          if (!item) return null;
-          const Icon = item.icon;
-          return <PairedIconAnim key={paired.name} paired={paired} icon={Icon} color={item.color} />;
-        })}
-      </div>
-
-      <div
-        className="hero-container"
-        style={{
-          position: "relative",
-          zIndex: 10,
-          width: "100%",
-          maxWidth: "84rem",
-          margin: "0 auto",
-          padding: "0 2rem",
           display: "grid",
+          gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 0.95fr)",
+          gap: "3rem",
           alignItems: "center",
         }}
       >
-        {/* Left Column: Content */}
-        <div className="hero-content" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
-          {/* Eyebrow */}
-          <motion.div
-            {...fadeUp(0)}
+        {/* Left: Immediate, crisp identity & CTAs (zero delay animations) */}
+        <div>
+          <p
+            className="section-label"
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              padding: "0.35rem 0.9rem",
-              borderRadius: "9999px",
-              backgroundColor: "rgba(245, 166, 35, 0.1)",
-              border: "1px solid rgba(245, 166, 35, 0.25)",
-              color: "var(--color-accent)",
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
+              padding: "0.3rem 0.75rem",
+              borderRadius: "999px",
+              background: "var(--color-accent-soft)",
+              border: "1px solid rgba(96, 165, 250, 0.3)",
+              marginBottom: "1.1rem",
             }}
           >
-            <span style={{ width: "0.4rem", height: "0.4rem", borderRadius: "50%", backgroundColor: "var(--color-accent)" }} />
-            AI FULL STACK DEVELOPER
-          </motion.div>
+            {PROFILE.experienceLabel}
+          </p>
 
-          {/* Headline */}
-          <motion.h1
-            {...fadeUp(100)}
+          <h1
             style={{
-              marginTop: "1.25rem",
-              width: "100%",
-              maxWidth: "600px",
-              fontSize: "clamp(2.5rem, 4.5vw, 3.75rem)",
-              fontWeight: 600,
-              lineHeight: 1.1,
+              fontSize: "clamp(2.25rem, 4.4vw, 3.5rem)",
+              fontWeight: 800,
+              lineHeight: 1.08,
               letterSpacing: "-0.03em",
+              margin: 0,
               color: "var(--color-foreground)",
-              fontFamily: "var(--font-heading)",
-              wordBreak: "break-word",
             }}
           >
-            I build scalable <br className="hero-br" />
-            <span style={{ color: "#F5A623" }}>digital experiences.</span>
-          </motion.h1>
+            {PROFILE.role}
+          </h1>
 
-          {/* Description */}
-          <motion.p
-            {...fadeUp(180)}
+          <p
             style={{
-              marginTop: "1.25rem",
-              width: "100%",
-              maxWidth: "540px",
-              fontSize: "1.05rem",
-              color: "var(--color-muted)",
+              marginTop: "0.9rem",
+              fontFamily: "var(--font-mono)",
+              fontSize: "clamp(0.85rem, 1.3vw, 0.98rem)",
+              fontWeight: 500,
+              color: "var(--color-accent)",
+              letterSpacing: "-0.01em",
+            }}
+          >
+            {PROFILE.stackLine}
+          </p>
+
+          <p
+            style={{
+              marginTop: "1.1rem",
+              maxWidth: "36rem",
+              fontSize: "1.06rem",
               lineHeight: 1.65,
-              wordBreak: "break-word",
+              color: "var(--color-foreground-muted)",
             }}
           >
-            I build production-ready web, desktop, and applied AI systems — combining React 19 &amp; Next.js interfaces with FastAPI, NestJS, PostgreSQL, and security-first engineering.
-          </motion.p>
+            {PROFILE.intro}
+          </p>
 
-          {/* Primary & Secondary Buttons */}
-          <motion.div
-            {...fadeUp(260)}
+          {/* Primary CTAs */}
+          <div
             style={{
-              marginTop: "2rem",
+              marginTop: "1.75rem",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "0.75rem",
+            }}
+          >
+            <a href="#projects" className="btn-primary">
+              View Projects
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+
+            <a
+              href={PROFILE.resumePath}
+              download="Praveenganth_V_Full_Stack_Resume.pdf"
+              className="btn-secondary"
+            >
+              <Download size={16} aria-hidden="true" />
+              Download Resume
+            </a>
+          </div>
+
+          {/* Secondary direct recruiter links */}
+          <div
+            style={{
+              marginTop: "1.15rem",
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
               gap: "1rem",
-              width: "100%",
+              fontSize: "0.875rem",
             }}
-            className="hero-buttons"
           >
-            <motion.a
-              href="#projects"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="btn-projects"
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
-                padding: "0 1.6rem",
-                height: "48px",
-                borderRadius: "0.75rem",
-                background: "linear-gradient(135deg, #F5A623 0%, #e8941a 100%)",
-                color: "#fff",
-                fontWeight: 600,
-                fontSize: "0.9375rem",
-                boxShadow: "0 4px 14px rgba(245,158,11,0.2)",
+                gap: "0.4rem",
+                color: "var(--color-foreground-muted)",
                 textDecoration: "none",
+                fontWeight: 500,
               }}
             >
-              View Projects{" "}
-              <ArrowRight size={17} className="arrow-icon" style={{ transition: "transform 0.2s ease" }} />
-            </motion.a>
+              <FaGithub size={16} aria-hidden="true" />
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                color: "var(--color-foreground-muted)",
+                textDecoration: "none",
+                fontWeight: 500,
+              }}
+            >
+              <FaLinkedinIn size={15} aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href="#contact"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                color: "var(--color-foreground-muted)",
+                textDecoration: "none",
+                fontWeight: 500,
+              }}
+            >
+              <Mail size={15} aria-hidden="true" />
+              Contact Me
+            </a>
+          </div>
 
-            {resumeUrl ? (
-              <motion.button
-                onClick={handleDownload}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "0.5rem",
-                  padding: "0 1.6rem",
-                  height: "48px",
-                  borderRadius: "0.75rem",
-                  backgroundColor: "var(--color-surface)",
-                  color: "var(--color-foreground)",
-                  border: "1px solid var(--color-border)",
-                  fontWeight: 600,
-                  fontSize: "0.9375rem",
-                  boxShadow: "var(--shadow-sm)",
-                  cursor: "pointer",
-                }}
-              >
-                <Download size={17} />
-                Download Resume
-              </motion.button>
-            ) : (
-              <motion.a
-                href="#contact"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "0.5rem",
-                  padding: "0 1.6rem",
-                  height: "48px",
-                  borderRadius: "0.75rem",
-                  backgroundColor: "var(--color-surface)",
-                  color: "var(--color-foreground)",
-                  border: "1px solid var(--color-border)",
-                  fontWeight: 600,
-                  fontSize: "0.9375rem",
-                  boxShadow: "var(--shadow-sm)",
-                  textDecoration: "none",
-                }}
-              >
-                <Download size={17} />
-                Download Resume
-              </motion.a>
-            )}
-          </motion.div>
-
-          {/* Small Credibility Text Below Buttons */}
-          <motion.div
-            {...fadeUp(320)}
+          {/* Interactive orbit selection readout (polite live region) */}
+          <div
+            aria-live="polite"
             style={{
               marginTop: "1.25rem",
-              fontSize: "0.875rem",
-              fontWeight: 500,
+              minHeight: "1.6rem",
+              fontSize: "0.82rem",
               color: "var(--color-muted)",
-              display: "flex",
-              alignItems: "center",
-              gap: "0.5rem",
             }}
           >
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#F5A623" }} />
-            3 years building production web, backend &amp; AI applications
-          </motion.div>
+            {selectedTech ? (
+              <span>
+                <strong style={{ color: "var(--color-foreground)" }}>{selectedTech}:</strong>{" "}
+                {TECH_NOTES[selectedTech]}
+              </span>
+            ) : (
+              <span>
+                Based in {PROFILE.location}
+                <span className="hidden lg:inline"> · Select any orbit icon for usage context.</span>
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Right Column: Interactive Orbit */}
-        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+        {/* Right: Restrained orbit + crisp WebP portrait */}
+        <div style={{ display: "flex", justifyContent: "center" }}>
           <div
-            id="hero-orbit"
-            className="orbit-wrapper"
+            ref={orbitRef}
+            className="hero-orbit-shell"
             style={{
               position: "relative",
-              width: "560px",
-              height: "560px",
+              width: "540px",
+              height: "540px",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
             }}
           >
-            {/* Soft Warm Amber/Orange Radial Backdrop Glow Behind Head */}
+            {/* Ring strokes */}
             <div
-              className="portrait-glow-bg"
+              aria-hidden="true"
               style={{
                 position: "absolute",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-                width: "28rem",
-                height: "28rem",
+                width: `${rInner * 2}px`,
+                height: `${rInner * 2}px`,
                 borderRadius: "50%",
-                background: "radial-gradient(circle, rgba(245, 166, 35, 0.25) 0%, rgba(245, 166, 35, 0.06) 52%, transparent 75%)",
-                filter: "blur(2.8rem)",
-                pointerEvents: "none",
-                zIndex: 1,
+                border: "1px dashed var(--color-border)",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                width: `${rOuter * 2}px`,
+                height: `${rOuter * 2}px`,
+                borderRadius: "50%",
+                border: "1px solid var(--color-border-soft)",
               }}
             />
 
-            {/* INNER ORBIT RING (Clockwise 30s) */}
-            <div className="orbit-layer" style={{ position: "absolute", width: `${rInner * 2}px`, height: `${rInner * 2}px`, zIndex: 3, pointerEvents: "none" }}>
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 30, ease: "linear", repeat: Infinity }}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: "50%",
-                }}
-              >
-              <div className="gsap-ring-graphic" style={{ position: "absolute", inset: 0 }}>
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    borderRadius: "50%",
-                    border: "1.5px dashed rgba(245, 166, 35, 0.35)",
-                    pointerEvents: "none",
-                  }}
-                />
-                {INNER_DOTS.map((angle, idx) => {
-                  const rad = (angle * Math.PI) / 180;
-                  const x = rInner * Math.cos(rad);
-                  const y = rInner * Math.sin(rad);
-                  return (
-                    <div
-                      key={`inner-dot-${idx}`}
-                      style={{
-                        position: "absolute",
-                        left: `calc(50% + ${x}px)`,
-                        top: `calc(50% + ${y}px)`,
-                        width: "4px",
-                        height: "4px",
-                        borderRadius: "50%",
-                        backgroundColor: "#F5A623",
-                        transform: "translate(-50%, -50%)",
-                        boxShadow: "0 0 5px rgba(245, 166, 35, 0.8)",
-                      }}
-                    />
-                  );
-                })}
-              </div>
-              </motion.div>
+            {/* Subtle soft ambient glow behind portrait */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                width: "300px",
+                height: "300px",
+                borderRadius: "50%",
+                background: "radial-gradient(circle, var(--color-accent-soft) 0%, transparent 72%)",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Inner orbit behind portrait */}
+            <div
+              className="gsap-orbit-rotate-inner orbit-rings-layer"
+              style={{
+                position: "absolute",
+                width: `${rInner * 2}px`,
+                height: `${rInner * 2}px`,
+                zIndex: 2,
+                pointerEvents: "none",
+              }}
+            >
+              {INNER_ORBIT.map((item) =>
+                renderOrbitItem(item, rInner, selectedTech === item.name)
+              )}
             </div>
 
-            {/* INNER ORBIT ICONS */}
-            <div className="orbit-layer" style={{ position: "absolute", width: `${rInner * 2}px`, height: `${rInner * 2}px`, zIndex: 4, pointerEvents: "none" }}>
-              <div
-                className="gsap-orbit-rotate-inner"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: "50%",
-                }}
-              >
-              {INNER_ORBIT.filter(item => !pairedFriends.some(p => p.name === item.name)).map((item) => {
-                const rad = (item.angle * Math.PI) / 180;
-                const x = rInner * Math.cos(rad);
-                const y = rInner * Math.sin(rad);
-                const Icon = item.icon;
-
-                const isBlinking = activeBlink?.target === item.name;
-                
-                return (
-                  <div
-                    key={item.name}
-                    className="gsap-skill-icon-outer"
-                    data-tech={item.name}
-                    data-x-native={x}
-                    data-y-native={y}
-                    style={{
-                      position: "absolute",
-                      left: `calc(50% + ${x}px)`,
-                      top: `calc(50% + ${y}px)`,
-                      transform: "translate(-50%, -50%)",
-                      zIndex: 15,
-                      pointerEvents: "auto",
-                    }}
-                  >
-                    <div className={`gsap-skill-icon-inner ${isBlinking ? "blinking-friend" : ""}`} style={{ width: "100%", height: "100%" }}>
-                      <div
-                        onClick={(e) => handleIconClick(e, item.name)}
-                        title={item.name}
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        borderRadius: "50%",
-                        backgroundColor: "var(--color-surface)",
-                        border: "1.5px solid var(--color-border)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        boxShadow: "0 6px 16px rgba(0,0,0,0.08)",
-                        cursor: "pointer",
-                        transition: "background-color 0.3s ease, border-color 0.3s ease",
-                      }}
-                    >
-                      <Icon size={18} color={item.color} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-              </div>
+            {/* Outer orbit around portrait perimeter */}
+            <div
+              className="gsap-orbit-rotate-outer orbit-rings-layer"
+              style={{
+                position: "absolute",
+                width: `${rOuter * 2}px`,
+                height: `${rOuter * 2}px`,
+                zIndex: 4,
+                pointerEvents: "none",
+              }}
+            >
+              {OUTER_ORBIT.map((item) =>
+                renderOrbitItem(item, rOuter, selectedTech === item.name)
+              )}
             </div>
 
-            {/* OUTER ORBIT RING (Counter-Clockwise 45s) */}
-            <div className="orbit-layer" style={{ position: "absolute", width: `${rOuter * 2}px`, height: `${rOuter * 2}px`, zIndex: 2, pointerEvents: "none" }}>
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 45, ease: "linear", repeat: Infinity }}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: "50%",
-                }}
-              >
-              <div className="gsap-ring-graphic" style={{ position: "absolute", inset: 0 }}>
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    borderRadius: "50%",
-                    border: "1.5px solid rgba(245, 166, 35, 0.45)",
-                    pointerEvents: "none",
-                  }}
-                />
-                {OUTER_DOTS.map((angle, idx) => {
-                  const rad = (angle * Math.PI) / 180;
-                  const x = rOuter * Math.cos(rad);
-                  const y = rOuter * Math.sin(rad);
-                  return (
-                    <div
-                      key={`outer-dot-${idx}`}
-                      style={{
-                        position: "absolute",
-                        left: `calc(50% + ${x}px)`,
-                        top: `calc(50% + ${y}px)`,
-                        width: "5px",
-                        height: "5px",
-                        borderRadius: "50%",
-                        backgroundColor: "#F5A623",
-                        transform: "translate(-50%, -50%)",
-                        boxShadow: "0 0 6px rgba(245, 166, 35, 0.8)",
-                      }}
-                    />
-                  );
-                })}
-              </div>
-              </motion.div>
-            </div>
-
-            {/* OUTER ORBIT ICONS */}
-            <div className="orbit-layer" style={{ position: "absolute", width: `${rOuter * 2}px`, height: `${rOuter * 2}px`, zIndex: 15, pointerEvents: "none" }}>
-              <div
-                className="gsap-orbit-rotate-outer"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: "50%",
-                }}
-              >
-              {OUTER_ORBIT.filter(item => !pairedFriends.some(p => p.name === item.name)).map((item) => {
-                const rad = (item.angle * Math.PI) / 180;
-                const x = rOuter * Math.cos(rad);
-                const y = rOuter * Math.sin(rad);
-                const Icon = item.icon;
-
-                const isBlinking = activeBlink?.target === item.name;
-
-                return (
-                  <div
-                    key={item.name}
-                    className="gsap-skill-icon-outer"
-                    data-tech={item.name}
-                    data-x-native={x}
-                    data-y-native={y}
-                    style={{
-                      position: "absolute",
-                      left: `calc(50% + ${x}px)`,
-                      top: `calc(50% + ${y}px)`,
-                      transform: "translate(-50%, -50%)",
-                      zIndex: 15,
-                      pointerEvents: "auto",
-                    }}
-                  >
-                    <div className={`gsap-skill-icon-inner ${isBlinking ? "blinking-friend" : ""}`} style={{ width: "100%", height: "100%" }}>
-                      <div
-                        onClick={(e) => handleIconClick(e, item.name)}
-                        title={item.name}
-                        style={{
-                          width: "34px",
-                          height: "34px",
-                          borderRadius: "50%",
-                          backgroundColor: "var(--color-surface)",
-                          border: "1.5px solid var(--color-border)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          boxShadow: "0 6px 18px rgba(0,0,0,0.09)",
-                          cursor: "pointer",
-                          transition: "background-color 0.3s ease, border-color 0.3s ease",
-                        }}
-                      >
-                        <Icon size={18} color={item.color} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-              </div>
-            </div>
-
-            {/* Center Clean Original Portrait Photo */}
-            <div className="orbit-layer gsap-portrait" style={{ position: "absolute", zIndex: 5, width: "420px", height: "510px", display: "flex", justifyContent: "center", alignItems: "flex-end" }}>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1, y: [-8, -13, -8] }}
-                transition={{
-                  opacity: { duration: 0.7, delay: 0.1, ease: "easeOut" },
-                  scale: { duration: 0.7, delay: 0.1, ease: "easeOut" },
-                  y: { duration: 7, ease: "easeInOut", repeat: Infinity },
-                }}
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  height: "100%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "flex-end",
-                  pointerEvents: "none",
-                }}
-              >
+            {/* Portrait */}
+            <div
+              style={{
+                position: "relative",
+                zIndex: 3,
+                width: "306px",
+                height: "306px",
+                borderRadius: "50%",
+                overflow: "hidden",
+                border: "2px solid var(--color-border)",
+                background: "var(--color-surface-2)",
+                pointerEvents: "none",
+                boxShadow: "var(--shadow-md)",
+              }}
+            >
               <img
                 src={portraitImg}
-                alt="Praveenganth V - AI Full Stack Developer"
+                alt="Portrait of Praveenganth V, Full Stack Developer"
+                width={560}
+                height={585}
+                fetchPriority="high"
+                decoding="async"
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: "contain",
+                  objectFit: "cover",
                   objectPosition: "center top",
-                  maskImage: "linear-gradient(to bottom, black 50%, rgba(0, 0, 0, 0.72) 64%, rgba(0, 0, 0, 0.2) 76%, transparent 84%)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black 50%, rgba(0, 0, 0, 0.72) 64%, rgba(0, 0, 0, 0.2) 76%, transparent 84%)",
-                  filter: "none",
-                  pointerEvents: "none",
+                  display: "block",
                 }}
               />
-
-              {/* Clean Background-Matched Soft Mist Fog Layer concealing bottom edge */}
-              <div
-                className="portrait-bottom-mist"
-                style={{
-                  position: "absolute",
-                  bottom: "-10px",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  width: "540px",
-                  height: "130px",
-                  borderRadius: "50%",
-                  background: "radial-gradient(ellipse at 50% 100%, var(--color-background) 38%, rgba(250, 249, 246, 0.72) 68%, transparent 100%)",
-                  filter: "blur(1.4rem)",
-                  pointerEvents: "none",
-                  zIndex: 8,
-                }}
-              />
-              </motion.div>
             </div>
-
           </div>
         </div>
       </div>
 
       <style>{`
-        .hero-container {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          gap: 3.5rem;
-        }
-
-        .btn-projects:hover .arrow-icon {
-          transform: translateX(3px);
-        }
-
-        @keyframes ambientGlowPulse {
-          0%, 100% { opacity: 0.65; }
-          50% { opacity: 1; }
-        }
-
-        .portrait-glow-bg {
-          animation: ambientGlowPulse 7s ease-in-out infinite;
-        }
-
-        @media (max-width: 1120px) {
-          .hero-container {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 3rem;
+        @media (max-width: 1024px) {
+          .hero-layout {
+            grid-template-columns: 1fr !important;
+            gap: 2.5rem !important;
           }
-          .hero-content {
-            align-items: center !important;
-            text-align: center !important;
+          .hero-orbit-shell {
+            width: 340px !important;
+            height: 340px !important;
           }
-          .hero-content p {
-            margin-left: auto;
-            margin-right: auto;
+          .orbit-rings-layer {
+            display: none !important;
           }
-          .hero-buttons {
-            justify-content: center;
+          .hero-orbit-shell > div[aria-hidden="true"] {
+            display: none !important;
           }
-          .hero-br {
-            display: none;
-          }
-          .orbit-wrapper {
-            transform: scale(0.9);
-            margin: -1.75rem 0;
+          .hero-orbit-shell > div:last-child {
+            width: 260px !important;
+            height: 272px !important;
           }
         }
-
-        @media (max-width: 640px) {
-          .hero-container {
-            padding-top: 100px;
-            padding-left: 1.25rem !important;
-            padding-right: 1.25rem !important;
+        @media (max-width: 430px) {
+          .hero-orbit-shell {
+            width: 260px !important;
+            height: 260px !important;
           }
-          .orbit-wrapper {
-            transform: scale(0.68);
-            margin: -5.5rem 0;
-          }
-          .hero-buttons {
-            flex-direction: column;
-            width: 100%;
-          }
-          .hero-buttons > * {
-            width: 100%;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .portrait-glow-bg,
-          .ambient-glow-bg {
-            animation: none !important;
+          .hero-orbit-shell > div:last-child {
+            width: 230px !important;
+            height: 240px !important;
           }
         }
       `}</style>
     </section>
   );
 };
-
-const PairedIconAnim = ({ paired, icon: Icon, color }: { paired: PairedFriend, icon: any, color: string }) => {
-  const elRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
-    if (!elRef.current) return;
-    gsap.fromTo(elRef.current, 
-      { left: paired.startX, top: paired.startY, scale: 1 },
-      { left: paired.finalX, top: paired.finalY, scale: 0.75, rotation: 360, duration: 1.5, ease: "back.out(1.2)" }
-    );
-  }, [paired]);
-
-  return (
-    <div
-      ref={elRef}
-      style={{
-        position: "absolute",
-        pointerEvents: "auto",
-        width: "44px",
-        height: "44px",
-        borderRadius: "50%",
-        backgroundColor: "var(--color-surface)",
-        border: `2px solid ${color}`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        boxShadow: "0 6px 16px rgba(0,0,0,0.15)",
-        transform: "translate(-50%, -50%)",
-        zIndex: 50
-      }}
-    >
-      <Icon size={24} color={color} />
-    </div>
-  );
-};
-
-
-

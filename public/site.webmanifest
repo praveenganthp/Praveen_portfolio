@@ -1,0 +1,16 @@
+{
+  "name": "Praveenganth V — Full Stack Developer",
+  "short_name": "Praveenganth",
+  "description": "Portfolio of Praveenganth V, Full Stack Developer (React, TypeScript, Node.js, FastAPI, Applied AI).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
