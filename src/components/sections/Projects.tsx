@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
-import { ExternalLink, Lock, Sparkles } from 'lucide-react';
+import { ExternalLink, Lock } from 'lucide-react';
 import { Section } from '../ui/Section';
 import {
   PROJECTS,
@@ -100,7 +100,7 @@ const ProjectCard: React.FC<{ project: ProjectItem; index: number }> = ({ projec
                 color: 'var(--color-accent-dark)',
               }}
             >
-              <Sparkles size={12} /> Featured
+              Featured
             </span>
           )}
         </div>
