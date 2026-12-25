@@ -1,138 +1,354 @@
-import { Download, Mail, MapPin, Phone } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { Section } from "../ui/Section";
 import { PROFILE } from "../../constants/data";
 
 export const Contact = () => {
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      style={{
-        background: "var(--color-background)",
-        padding: "88px 0",
-      }}
-    >
-      <div className="container-shell">
+    <Section id="contact" style={{ background: "var(--color-background)", padding: "100px 0" }}>
+      <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 1.5rem" }}>
         <div
-          className="contact-layout"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 0.85fr)",
-            gap: "2.5rem",
-            alignItems: "stretch",
-          }}
+          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "center" }}
+          className="contact-grid"
         >
-          <div>
-            <span className="section-label">Contact</span>
+          {/* Left: text */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="section-label" style={{ marginBottom: "1rem" }}>
+              Get in Touch
+            </div>
             <h2
-              id="contact-heading"
               style={{
-                fontSize: "clamp(1.85rem, 3.4vw, 2.6rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-                margin: "0.45rem 0 0.8rem",
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(2rem, 4vw, 3rem)",
+                fontWeight: 400,
+                color: "var(--color-foreground)",
                 lineHeight: 1.15,
+                margin: "0 0 1.5rem",
               }}
             >
-              Let's talk about engineering roles
+              Let's build something great together
             </h2>
-            <p style={{ color: "var(--color-foreground-muted)", fontSize: "1rem", maxWidth: "36rem", lineHeight: 1.65, margin: "0 0 1.75rem" }}>
-              {PROFILE.availability}
+            <p style={{ color: "var(--color-muted)", lineHeight: 1.7, marginBottom: "2.5rem", fontSize: "1rem" }}>
+              I'm open to full-time opportunities, freelance projects, or just a conversation about interesting
+              problems. Feel free to reach out.
             </p>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginBottom: "2rem" }}>
-              <a href={`mailto:${PROFILE.email}`} className="btn-primary">
-                <Mail size={16} aria-hidden="true" />
-                Email Me
-              </a>
-              <a
-                href={PROFILE.resumePath}
-                download="Praveenganth_V_Full_Stack_Resume.pdf"
-                className="btn-secondary"
-              >
-                <Download size={16} aria-hidden="true" />
-                Download Resume
-              </a>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.92rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "2.5rem" }}>
               <a
                 href={`mailto:${PROFILE.email}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem", color: "var(--color-foreground-muted)", textDecoration: "none" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  color: "var(--color-muted)",
+                  textDecoration: "none",
+                  fontSize: "0.95rem",
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-foreground)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-muted)")}
               >
-                <Mail size={16} aria-hidden="true" style={{ color: "var(--color-accent)" }} />
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "10px",
+                    background: "rgba(245,166,35,0.12)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Mail size={16} style={{ color: "var(--color-accent)" }} />
+                </div>
                 {PROFILE.email}
               </a>
+
               <a
                 href={`tel:${PROFILE.phone}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem", color: "var(--color-foreground-muted)", textDecoration: "none" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  color: "var(--color-muted)",
+                  textDecoration: "none",
+                  fontSize: "0.95rem",
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-foreground)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-muted)")}
               >
-                <Phone size={16} aria-hidden="true" style={{ color: "var(--color-accent)" }} />
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "10px",
+                    background: "rgba(245,166,35,0.12)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Phone size={16} style={{ color: "var(--color-accent)" }} />
+                </div>
                 {PROFILE.phone}
               </a>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem", color: "var(--color-muted)" }}>
-                <MapPin size={16} aria-hidden="true" style={{ color: "var(--color-accent)" }} />
-                {PROFILE.location}
-              </span>
-            </div>
-          </div>
 
-          <aside
-            className="card-surface"
-            style={{
-              padding: "2rem",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              gap: "1.1rem",
-            }}
-          >
-            <div>
-              <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--color-foreground)" }}>
-                {PROFILE.name}
-              </div>
-              <div style={{ fontSize: "0.9rem", color: "var(--color-accent)", fontWeight: 600, marginTop: "0.15rem" }}>
-                {PROFILE.role} · {PROFILE.experienceExact}
-              </div>
-            </div>
-
-            <p style={{ fontSize: "0.87rem", color: "var(--color-muted)", margin: 0, lineHeight: 1.55 }}>
-              Core focus: React, TypeScript, Node.js, FastAPI, PostgreSQL, and maintainable full-stack delivery.
-            </p>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ padding: "0.55rem 1rem", fontSize: "0.85rem" }}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  color: "var(--color-muted)",
+                  fontSize: "0.95rem",
+                }}
               >
-                <FaLinkedinIn size={15} aria-hidden="true" />
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "10px",
+                    background: "rgba(245,166,35,0.12)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <MapPin size={16} style={{ color: "var(--color-accent)" }} />
+                </div>
+                {PROFILE.location}
+              </div>
+            </div>
+
+            <div style={{ display: "flex", gap: "0.75rem" }}>
+              <a
+                href={`https://${PROFILE.linkedin}`}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "11px 22px",
+                  borderRadius: "8px",
+                  background: "var(--color-accent)",
+                  color: "#fff",
+                  fontWeight: 600,
+                  fontSize: "0.875rem",
+                  textDecoration: "none",
+                  transition: "background 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-accent-dark)")}
+                onMouseLeave={(e) => (e.currentTarget.style.background = "var(--color-accent)")}
+              >
+                <FaLinkedinIn size={16} />
                 LinkedIn
               </a>
               <a
-                href={PROFILE.github}
+                href={`https://${PROFILE.github}`}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ padding: "0.55rem 1rem", fontSize: "0.85rem" }}
+                rel="noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "11px 22px",
+                  borderRadius: "8px",
+                  background: "transparent",
+                  color: "var(--color-foreground)",
+                  fontWeight: 600,
+                  fontSize: "0.875rem",
+                  textDecoration: "none",
+                  border: "1.5px solid var(--color-border)",
+                  transition: "all 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-accent)";
+                  (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-accent)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-border)";
+                  (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-foreground)";
+                }}
               >
-                <FaGithub size={15} aria-hidden="true" />
+                <FaGithub size={16} />
                 GitHub
               </a>
             </div>
-          </aside>
+          </motion.div>
+
+          {/* Right: Visual card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="contact-right"
+          >
+            <div
+              style={{
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "24px",
+                padding: "3rem",
+                textAlign: "center",
+                boxShadow: "0 8px 40px rgba(0,0,0,0.06)",
+              }}
+            >
+              {/* Yellow blob */}
+              <div
+                style={{
+                  width: "120px",
+                  height: "120px",
+                  borderRadius: "60% 40% 55% 45% / 50% 60% 40% 50%",
+                  background: "var(--color-accent)",
+                  margin: "0 auto 1.5rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <span
+                  style={{ fontFamily: "var(--font-heading)", fontSize: "2.5rem", color: "white", fontWeight: 400 }}
+                >
+                  PV
+                </span>
+              </div>
+
+              <h3
+                style={{
+                  fontFamily: "var(--font-heading)",
+                  fontSize: "1.6rem",
+                  fontWeight: 400,
+                  color: "var(--color-foreground)",
+                  margin: "0 0 0.5rem",
+                }}
+              >
+                Praveenganth V
+              </h3>
+              <p
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  color: "var(--color-accent)",
+                  fontWeight: 600,
+                  marginBottom: "1.5rem",
+                  fontSize: "0.9rem",
+                }}
+              >
+                AI Full Stack Developer
+              </p>
+
+              <div style={{ display: "flex", justifyContent: "center", gap: "1.5rem", margin: "0 0 1.5rem" }}>
+                <a
+                  href={`https://${PROFILE.linkedin}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn profile"
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "50%",
+                    background: "var(--color-surface-2)",
+                    border: "1px solid var(--color-border)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--color-muted)",
+                    textDecoration: "none",
+                    transition: "all 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-accent)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-muted)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-border)";
+                  }}
+                >
+                  <FaLinkedinIn size={18} />
+                </a>
+                <a
+                  href={`https://${PROFILE.github}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub profile"
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "50%",
+                    background: "var(--color-surface-2)",
+                    border: "1px solid var(--color-border)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--color-muted)",
+                    textDecoration: "none",
+                    transition: "all 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-accent)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-muted)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-border)";
+                  }}
+                >
+                  <FaGithub size={18} />
+                </a>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  aria-label="Send email"
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "50%",
+                    background: "var(--color-surface-2)",
+                    border: "1px solid var(--color-border)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--color-muted)",
+                    textDecoration: "none",
+                    transition: "all 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-accent)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-muted)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--color-border)";
+                  }}
+                >
+                  <Mail size={18} />
+                </a>
+              </div>
+
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.82rem", color: "var(--color-muted)" }}>
+                © {new Date().getFullYear()} Praveenganth V
+              </p>
+            </div>
+          </motion.div>
         </div>
       </div>
 
       <style>{`
         @media (max-width: 768px) {
-          .contact-layout {
-            grid-template-columns: 1fr !important;
-          }
+          .contact-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+          .contact-right { display: none !important; }
         }
       `}</style>
-    </section>
+    </Section>
   );
 };
